@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《三国纷争：争霸天下》整合设计总典 · v6.1</title>
+<script src="https://aisearch-task.bj.bcebos.com/static/tailwindcss-3.4.17.js"></script>
+<script src="https://aisearch-task.bj.bcebos.com/static/echarts-5.6.0.min.js"></script>
+<style>
+  :root{
+    --paper:#f6f0e4; --paper2:#fdfaf5; --ink:#241f1a; --ink2:#4a423a;
+    --red:#b2372c; --gold:#a8853f; --indigo:#2f4a6d; --line:#e3d8c4; --mute:#8a8172;
+  }
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 12% -5%, #fffdf8 0%, rgba(255,253,248,0) 60%),
+      radial-gradient(900px 500px at 100% 0%, #f3e9d5 0%, rgba(243,233,213,0) 55%),
+      linear-gradient(180deg,#f8f3e9 0%,#f4ecdd 100%);
+    background-attachment:fixed;
+    font-family:'PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',sans-serif;
+    color:var(--ink);
+  }
+  .serif{font-family:'Songti SC','STSong','SimSun',serif;}
+  .mono{font-family:'SF Mono','Menlo','Consolas','Courier New',monospace;}
+  .rule-line{height:3px;background:linear-gradient(90deg,var(--red) 0 34%,var(--gold) 34% 60%,#d9ccb2 60% 100%);}
+  .card{background:rgba(253,250,245,.86);backdrop-filter:blur(6px);border:1px solid var(--line);}
+  .inkbox{background:linear-gradient(180deg,#2b241d,#211b15);color:#f3ead9;}
+  table.tb{width:100%;border-collapse:collapse;font-size:14px;}
+  table.tb th{background:#efe6d4;color:#3d342a;font-weight:600;text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);white-space:nowrap;}
+  table.tb td{padding:.5rem .6rem;border-bottom:1px dashed #e6ddca;vertical-align:top;color:var(--ink2);}
+  table.tb tr:nth-child(even) td{background:rgba(255,255,255,.45);}
+  .scrollx{overflow-x:auto;}
+  .tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);background:#fbf6ec;color:#6b6153;}
+  .tag-red{background:#faece9;border-color:#e9c8c1;color:#a8372c;}
+  .tag-blue{background:#eaf0f7;border-color:#c7d6e8;color:#2f4a6d;}
+  .tag-green{background:#ebf3ea;border-color:#c9dcc6;color:#3f6b45;}
+  .tag-gold{background:#f8f1dd;border-color:#e6d6ad;color:#8a6c26;}
+  details{border:1px solid var(--line);border-radius:14px;background:rgba(253,250,245,.7);margin-bottom:.7rem;}
+  details>summary{cursor:pointer;list-style:none;padding:.7rem .9rem;font-weight:600;color:#33291f;display:flex;justify-content:space-between;align-items:center;gap:.6rem;}
+  details>summary::-webkit-details-marker{display:none;}
+  details>summary::after{content:"＋";color:var(--red);font-weight:700;}
+  details[open]>summary::after{content:"－";}
+  details[open]>summary{border-bottom:1px solid var(--line);}
+  .navlink{display:block;padding:.45rem .7rem;border-radius:9px;font-size:14px;color:#5a5145;border-left:3px solid transparent;}
+  .navlink:hover{background:#f1e8d7;color:#231d16;border-left-color:var(--gold);}
+  .kpi{font-family:'Songti SC',serif;font-weight:700;color:var(--red);line-height:1;}
+  @keyframes rise{from{opacity:.92;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  .rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both;}
+  .stagger>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) both;}
+  .stagger>*:nth-child(1){animation-delay:.02s}.stagger>*:nth-child(2){animation-delay:.06s}
+  .stagger>*:nth-child(3){animation-delay:.1s}.stagger>*:nth-child(4){animation-delay:.14s}
+  .stagger>*:nth-child(5){animation-delay:.18s}.stagger>*:nth-child(6){animation-delay:.22s}
+  .sec{scroll-margin-top:1rem;}
+  .h2{font-family:'Songti SC',serif;font-weight:700;font-size:26px;letter-spacing:.01em;color:#241f1a;}
+  .h3{font-family:'Songti SC',serif;font-weight:700;font-size:19px;color:#2c241c;}
+  p,li{line-height:1.72;color:#43392e;}
+  .lead{font-size:16px;}
+  .volume{display:inline-block;background:linear-gradient(90deg,#b2372c,#a8853f);color:#fff;padding:2px 10px;border-radius:6px;font-size:13px;letter-spacing:.1em;margin-right:8px;vertical-align:middle;}
+  .book-cover{
+    background:linear-gradient(135deg,#1F3864 0%,#2E5496 50%,#6b4a2a 100%);
+    color:#f3ead9;border-radius:16px;padding:2rem;
+    box-shadow:0 20px 40px -10px rgba(31,56,100,.3);
+  }
+  .formula{background:#fdf7ea;border-left:4px solid #b2372c;padding:.8rem 1rem;border-radius:0 8px 8px 0;font-family:'Songti SC',serif;font-size:15px;line-height:2;}
+  .phase-day{background:linear-gradient(135deg,#fdf6e1,#f7ecc8);border-color:#e6d6ad;}
+  .phase-night{background:linear-gradient(135deg,#e9edf6,#dbe2f0);border-color:#c7d6e8;}
+  .seas-sp{background:#ebf3ea;}.seas-su{background:#faece9;}.seas-au{background:#f8f1dd;}.seas-wi{background:#eef2f6;}
+</style>
+</head>
+<body>
+
+<header class="relative overflow-hidden border-b border-[#e3d8c4]">
+  <div class="absolute inset-0 opacity-[.5] pointer-events-none" aria-hidden="true">
+    <svg viewBox="0 0 1200 420" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="hg" cx="20%" cy="0%" r="90%">
+          <stop offset="0%" stop-color="#fdf7ea"/><stop offset="100%" stop-color="#f0e5cf"/>
+        </radialGradient>
+      </defs>
+      <rect width="1200" height="420" fill="url(#hg)"/>
+      <g stroke="#d9cbaf" fill="none" stroke-width="1.1">
+        <path d="M0 300 C 180 250, 300 320, 480 285 S 820 210, 1000 265 S 1150 300, 1200 285"/>
+        <path d="M0 340 C 200 300, 320 355, 520 325 S 860 250, 1050 305 S 1160 340, 1200 330"/>
+      </g>
+    </svg>
+  </div>
+  <div class="relative max-w-[1180px] mx-auto px-5 md:px-8 pt-10 pb-9">
+    <div class="flex items-center gap-3 text-[13px] tracking-[.22em] text-[#8a8172]">
+      <span class="inline-block w-8 h-[2px] bg-[#b2372c]"></span>
+      <span>SANGUO ZHENGBA · DESIGN CODEX · V6.0</span>
+    </div>
+    <h1 class="serif mt-4 text-[38px] md:text-[58px] leading-[1.06] font-black text-[#221c16]">
+      三国纷争 <span class="text-[#b2372c]">·</span> 争霸天下
+    </h1>
+    <p class="mt-3 serif text-[18px] text-[#8a6c26]">整 合 设 计 总 典</p>
+    <p class="mt-4 max-w-[860px] lead text-[#4a423a]">
+      一份以<b>实时沙盘推演</b>为骨、<b>昼夜季节为律</b>、<b>军事战争与经济运营</b>为血肉的全量设计文档——它不是一盘按步易手的棋，而是一片有日升月落、四时更替、冰封与瘴气的活天下：把「选择→运营→掠夺→博弈」串成可反复循环、彼此咬合的闭环，并以一卷联动总纲把全部系统首尾接死。
+    </p>
+    <div class="mt-6 grid grid-cols-2 md:grid-cols-5 gap-3 max-w-[1000px]">
+      <div class="card rounded-xl px-4 py-3"><div class="kpi text-[28px]">53</div><div class="text-[13px] text-[#8a8172] mt-1">卷册</div></div>
+      <div class="card rounded-xl px-4 py-3"><div class="kpi text-[28px]">13</div><div class="text-[13px] text-[#8a8172] mt-1">汉末州域</div></div>
+      <div class="card rounded-xl px-4 py-3"><div class="kpi text-[28px]">365</div><div class="text-[13px] text-[#8a8172] mt-1">昼夜交替·每局</div></div>
+      <div class="card rounded-xl px-4 py-3"><div class="kpi text-[28px]">4×2</div><div class="text-[13px] text-[#8a8172] mt-1">季节 × 昼夜二相</div></div>
+      <div class="card rounded-xl px-4 py-3"><div class="kpi text-[28px]">2-6</div><div class="text-[13px] text-[#8a8172] mt-1">建议对局人数</div></div>
+    </div>
+  </div>
+  <div class="rule-line"></div>
+</header>
+
+<div class="max-w-[1180px] mx-auto px-5 md:px-8 py-7 flex flex-col lg:flex-row gap-7">
+  <aside class="lg:w-[260px] lg:flex-none">
+    <nav class="lg:sticky lg:top-4 card rounded-2xl p-3 lg:max-h-[86vh] lg:overflow-y-auto">
+      <div class="text-[12px] tracking-[.2em] text-[#8a8172] px-2 pt-1 pb-2">总典目录 · CONTENTS</div>
+      <div class="flex lg:block gap-2 overflow-x-auto lg:overflow-visible pb-1">
+        <a class="navlink whitespace-nowrap" href="#v1">卷一 · 产品总纲</a>
+        <a class="navlink whitespace-nowrap" href="#v2">卷二 · 世界观疆域</a>
+        <a class="navlink whitespace-nowrap" href="#v3">卷三 · 开局与联机</a>
+        <a class="navlink whitespace-nowrap" href="#v4">卷四 · 时间天时</a>
+        <a class="navlink whitespace-nowrap" href="#v5">卷五 · 资源经济</a>
+        <a class="navlink whitespace-nowrap" href="#v6">卷六 · 合成工坊</a>
+        <a class="navlink whitespace-nowrap" href="#v7">卷七 · 运输网络</a>
+        <a class="navlink whitespace-nowrap" href="#v8">卷八 · 关隘城池</a>
+        <a class="navlink whitespace-nowrap" href="#v9">卷九 · 行军战斗</a>
+        <a class="navlink whitespace-nowrap" href="#v10">卷十 · 攻城劫掠</a>
+        <a class="navlink whitespace-nowrap" href="#v11">卷十一 · 英雄卡牌</a>
+        <a class="navlink whitespace-nowrap" href="#v12">卷十二 · 天时地利</a>
+        <a class="navlink whitespace-nowrap" href="#v13">卷十三 · 中立势力</a>
+        <a class="navlink whitespace-nowrap" href="#v14">卷十四 · Buff/Debuff</a>
+        <a class="navlink whitespace-nowrap" href="#v15">卷十五 · 胜负迭代</a>
+        <a class="navlink whitespace-nowrap" href="#v16">卷十六 · 版本路线</a>
+        <a class="navlink whitespace-nowrap" href="#v17">卷十七 · 风险落地</a>
+        <a class="navlink whitespace-nowrap" href="#v18">卷十八 · 身份系统</a>
+        <a class="navlink whitespace-nowrap" href="#v19">卷十九 · 英雄唯一与婚育</a>
+        <a class="navlink whitespace-nowrap" href="#v20">卷二十 · 传承与人物关系</a>
+        <a class="navlink whitespace-nowrap" href="#v21">卷二十一 · 双地图</a>
+        <a class="navlink whitespace-nowrap" href="#v22">卷二十二 · 3D 对决</a>
+        <a class="navlink whitespace-nowrap" href="#v23">卷二十三 · 城主联动</a>
+        <a class="navlink whitespace-nowrap" href="#v24">卷二十四 · 首轮特典与稀缺</a>
+        <a class="navlink whitespace-nowrap" href="#v25">卷二十五 · 收服与来投</a>
+        <a class="navlink whitespace-nowrap" href="#v26">卷二十六 · 身份两类与洗练</a>
+        <a class="navlink whitespace-nowrap" href="#v27">卷二十七 · 属性与作战状态</a>
+        <a class="navlink whitespace-nowrap" href="#v28">卷二十八 · 出身籍贯</a>
+        <a class="navlink whitespace-nowrap" href="#v29">卷二十九 · 官位与体制</a>
+        <a class="navlink whitespace-nowrap" href="#v30">卷三十 · 中立资源</a>
+        <a class="navlink whitespace-nowrap" href="#v31">卷三十一 · 低保与托举</a>
+        <a class="navlink whitespace-nowrap" href="#v32">卷三十二 · 货币与经济深化</a>
+        <a class="navlink whitespace-nowrap" href="#v33">卷三十三 · 兵种与兵力上限</a>
+        <a class="navlink whitespace-nowrap" href="#v34">卷三十四 · 情报与骗子酒馆</a>
+        <a class="navlink whitespace-nowrap" href="#v35">卷三十五 · 战术与同盟</a>
+        <a class="navlink whitespace-nowrap" href="#v36">卷三十六 · 诸子与家庭</a>
+        <a class="navlink whitespace-nowrap" href="#v37">卷三十七 · 建筑系统</a>
+        <a class="navlink whitespace-nowrap" href="#v38">卷三十八 · 战斗并发处理</a>
+        <a class="navlink whitespace-nowrap" href="#v39">卷三十九 · 地图与模式</a>
+        <a class="navlink whitespace-nowrap" href="#v40">卷四十 · 台词与皮套</a>
+        <a class="navlink whitespace-nowrap" href="#v42">卷四十二 · 联动闭环</a>
+        <a class="navlink whitespace-nowrap" href="#v43">卷四十三 · 隐藏属性与城主联动</a>
+        <a class="navlink whitespace-nowrap" href="#v44">卷四十四 · 身份唯一与觉醒</a>
+        <a class="navlink whitespace-nowrap" href="#v45">卷四十五 · 刺杀与谍战</a>
+        <a class="navlink whitespace-nowrap" href="#v46">卷四十六 · 军队来源与继承</a>
+        <a class="navlink whitespace-nowrap" href="#v47">卷四十七 · 合约称帝与战场经济</a>
+        <a class="navlink whitespace-nowrap" href="#v49">卷四十九 · 暂停机制</a>
+        <a class="navlink whitespace-nowrap" href="#v50">卷五十 · 保护机制</a>
+        <a class="navlink whitespace-nowrap" href="#v51">卷五十一 · 投降机制</a>
+        <a class="navlink whitespace-nowrap" href="#v52">卷五十二 · 平局与承载</a>
+        <a class="navlink whitespace-nowrap" href="#v53">卷五十三 · 美人卡体系</a>
+        <a class="navlink whitespace-nowrap" href="#v54">卷五十四 · 速查附录</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="flex-1 min-w-0">
+
+  <!-- V1 -->
+  <section id="v1" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷一</span><h2 class="h2">产品总纲与设计哲学</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">一款以「汉末三国」为舞台、以<b>实时沙盘推演</b>为骨、以<b>真正的军事战争 + 经济运营</b>为血肉的战略战争模拟游戏。它既不是回合制的棋牌对局，也不是数值碾压的抽卡养成，而是一场在真实时间流速下同时运转的战争——日升月落会自动改变你能做什么、能看见什么，四时更替会改写产出与行军。单机版先行上架 Steam 验证口碑，联机版随后覆盖手游与端游；底层机制一套，题材与美术可换皮复用。</p>
+    <div class="grid md:grid-cols-3 gap-4 mb-6 stagger">
+      <div class="card rounded-2xl p-5"><div class="text-[13px] tracking-widest text-[#b2372c]">信条一</div><div class="h3 mt-1">全原创、自洽</div><p class="text-[14px] mt-2">所有系统从「四级分层沙盘」「资源—运输—军事—扩张闭环」「时间—天时—地理」三个根长出，内部数值互相咬合。</p></div>
+      <div class="card rounded-2xl p-5"><div class="text-[13px] tracking-widest text-[#2f4a6d]">信条二</div><div class="h3 mt-1">实时能完成、长线能循环</div><p class="text-[14px] mt-2">单局游戏历 1 年（约现实 2—3 小时）必分胜负，全程无等待；英雄代代传承、天下轮轮重构。</p></div>
+      <div class="card rounded-2xl p-5"><div class="text-[13px] tracking-widest text-[#a8853f]">信条三</div><div class="h3 mt-1">天时即命运、人人可博弈</div><p class="text-[14px] mt-2">同一支部队，昼夜、季节、地域不同强弱迥异；出生在哪一州、什么时候出兵，直接决定风险与收益。</p></div>
+    </div>
+    <h3 class="h3 mb-2">核心循环</h3>
+    <div class="formula mb-4">出生选择 → 实时内政产出 → 税收与商路 → 运输投送 → 养兵造械 → 看准昼夜/季节窗口行军·出征·掠夺 → 占城反哺 → 英雄成长与传承 → 触发结局 → 世界迭代 → 下一轮</div>
+    <p class="mb-2">只要「王爵基业不为零」就能继续博弈；配合翻盘卡拉长博弈深度、消除单次失败的挫败断层。</p>
+    <h3 class="h3 mb-2 mt-5">与同类产品的关键差异</h3>
+    <div class="scrollx">
+      <table class="tb">
+        <thead><tr><th>维度</th><th>传统率土like</th><th>减负SLG</th><th>单机策略</th><th>三国纷争：争霸天下</th></tr></thead>
+        <tbody>
+          <tr><td>推进方式</td><td>回合/赛季结算</td><td>回合结算</td><td>回合或即时</td><td><b>实时流速，昼夜自动交替，无等待</b></td></tr>
+          <tr><td>单局时长</td><td>赛季 2.5—4 月</td><td>长赛季</td><td>10h+</td><td>游戏历 1 年（现实 2—3h），一天多把</td></tr>
+          <tr><td>玩家地位</td><td>盟主指挥多数陪跑</td><td>公平仍绑大服</td><td>单人对AI</td><td>人人独立势力</td></tr>
+          <tr><td>天时系统</td><td>局部天气装饰</td><td>局部天气装饰</td><td>部分（昼夜/气候）</td><td><b>核心机制：昼夜二相+四季+气候改产改路改战力</b></td></tr>
+          <tr><td>运输/后勤</td><td>数值简化</td><td>数值简化</td><td>部分简化</td><td>核心机制：32条干线+载具参数+中转站</td></tr>
+          <tr><td>资源合成</td><td>数值成长为主</td><td>减负不改成长</td><td>部分锻造</td><td>全链条原料到成品，工坊+名匠+技术+人才</td></tr>
+          <tr><td>重置机制</td><td>赛季重置保留养成</td><td>赛季重置保留养成</td><td>重开</td><td>单局完全重置+英雄传承跨局保留</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- V2 -->
+  <section id="v2" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷二</span><h2 class="h2">世界观、疆域层级与地图架构</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">故事发生在汉室倾颓、群雄并起的汉末。天下分十三州，州下设郡、郡下设县、县下辖乡，构成完整四级行政地理体系。这不是一张棋盘，而是一片有海拔、有季风、有冰封与瘴气的真实天下——北方冬季漫长甚至出现连日极夜，南方交州终年无冬，西北荒漠昼夜温差极大；同一片土地在春与冬、昼与夜，是完全不同的战场。占领遵循<b>自上而下授权、自下而上供给</b>：占郡才能向县收税，占县才能向乡征调；乡资源被切光，县城也会断粮。</p>
+    <div class="card rounded-2xl p-4 md:p-6 mb-6">
+      <div class="text-[13px] tracking-widest text-[#8a8172] mb-3">汉末十三州气候相带示意图</div>
+      <div class="scrollx">
+      <svg viewBox="0 0 980 500" class="min-w-[720px] w-full h-auto">
+        <rect width="980" height="500" rx="16" fill="#fbf6ea"/>
+        <g font-family="Songti SC, serif" text-anchor="middle" font-size="21">
+          <rect x="40" y="40" width="200" height="90" rx="12" fill="#eef2f6" stroke="#c7d6e8"/><text x="140" y="78" fill="#2f4a6d">幽州</text><text x="140" y="104" font-size="12" fill="#6b6a63">北方边地·冬极夜</text>
+          <rect x="260" y="40" width="200" height="90" rx="12" fill="#eef4ea" stroke="#c9dcc6"/><text x="360" y="78" fill="#3f6b45">冀州</text><text x="360" y="104" font-size="12" fill="#6b6a63">华北平原·冬长</text>
+          <rect x="480" y="40" width="200" height="90" rx="12" fill="#eef2f6" stroke="#c7d6e8"/><text x="580" y="78" fill="#2f4a6d">并州</text><text x="580" y="104" font-size="12" fill="#6b6a63">山右高原·高寒</text>
+          <rect x="700" y="40" width="200" height="90" rx="12" fill="#f8f1dd" stroke="#e6d6ad"/><text x="800" y="78" fill="#8a6c26">青州</text><text x="800" y="104" font-size="12" fill="#6b6a63">滨海半岛·渔盐</text>
+
+          <rect x="40" y="160" width="200" height="90" rx="12" fill="#f3f0ea" stroke="#ded6c6"/><text x="140" y="198" fill="#6d6355">凉州</text><text x="140" y="224" font-size="12" fill="#6b6a63">荒漠·温差极大</text>
+          <rect x="260" y="160" width="200" height="90" rx="12" fill="#f7f0e6" stroke="#e3d8c4"/><text x="360" y="198" fill="#7a5a2a">司隶</text><text x="360" y="224" font-size="12" fill="#6b6a63">京畿关中·四塞</text>
+          <rect x="480" y="160" width="200" height="90" rx="12" fill="#f7f0e6" stroke="#e3d8c4"/><text x="580" y="198" fill="#7a5a2a">兖州</text><text x="580" y="224" font-size="12" fill="#6b6a63">河济·平原水网</text>
+          <rect x="700" y="160" width="200" height="90" rx="12" fill="#faece9" stroke="#e9c8c1"/><text x="800" y="198" fill="#a8372c">徐州</text><text x="800" y="224" font-size="12" fill="#6b6a63">海岱·近海商埠</text>
+
+          <rect x="40" y="280" width="200" height="90" rx="12" fill="#eef4ea" stroke="#c9dcc6"/><text x="140" y="318" fill="#3f6b45">益州</text><text x="140" y="344" font-size="12" fill="#6b6a63">四塞山原·无严冬</text>
+          <rect x="260" y="280" width="200" height="90" rx="12" fill="#eaf0f7" stroke="#c7d6e8"/><text x="360" y="318" fill="#2f4a6d">荆州</text><text x="360" y="344" font-size="12" fill="#6b6a63">水网·南北十字</text>
+          <rect x="480" y="280" width="200" height="90" rx="12" fill="#f7f0e6" stroke="#e3d8c4"/><text x="580" y="318" fill="#7a5a2a">豫州</text><text x="580" y="344" font-size="12" fill="#6b6a63">中原腹心·产粮</text>
+          <rect x="700" y="280" width="200" height="90" rx="12" fill="#eaf0f7" stroke="#c7d6e8"/><text x="800" y="318" fill="#2f4a6d">扬州</text><text x="800" y="344" font-size="12" fill="#6b6a63">江东·造船海贸</text>
+
+          <rect x="340" y="400" width="300" height="80" rx="12" fill="#faece9" stroke="#e9c8c1"/><text x="490" y="436" fill="#a8372c">交州</text><text x="490" y="460" font-size="12" fill="#6b6a63">极南热带·无冬季·多瘴</text>
+        </g>
+        <text x="490" y="30" font-size="12" fill="#8a8172" text-anchor="middle">北 ↑ ／ 南 ↓ 　（框内为州名与气候相带）</text>
+      </svg>
+      </div>
+    </div>
+    <h3 class="h3 mb-2">四级疆域层级</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>层级</th><th>数量配置</th><th>核心功能</th></tr></thead>
+      <tbody>
+        <tr><td><b>州</b>（大域）</td><td>共 13 个</td><td>最高行政与军事单位；占领≥6个州核心城触发硬胜利</td></tr>
+        <tr><td><b>郡</b></td><td>每州 3—5 个</td><td>区域枢纽，控郡者掌握赋税汇总与兵源征调</td></tr>
+        <tr><td><b>县</b></td><td>每郡 6—10 个</td><td>基层治所，官府驻地，收税、巡检、征兵</td></tr>
+        <tr><td><b>乡</b>（村落）</td><td>每县 2—4 个</td><td>资源产地与隐匿地，无法管辖</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">各州初始包、气候与推荐流派</h3>
+    <div class="scrollx"><table class="tb">
+      <thead><tr><th>州</th><th>气候相带</th><th>初始资源</th><th>地形/天时修正</th><th>推荐流派</th></tr></thead>
+      <tbody>
+        <tr><td><b>司隶</b></td><td>中原·四季齐全</td><td>钱+350、粮+200、铁+80</td><td>四塞之固：守城+15%，四面受敌</td><td>农战/守势</td></tr>
+        <tr><td><b>豫州</b></td><td>中原·四季齐全</td><td>粮+380、人口+200、钱+120</td><td>平原：骑兵冲锋+15%，冬春昼短</td><td>农战流</td></tr>
+        <tr><td><b>兖州</b></td><td>中原·四季齐全</td><td>粮+300、木+150、布+120</td><td>平原水网：漕运+15%</td><td>屯田流</td></tr>
+        <tr><td><b>徐州</b></td><td>东方滨海·四季齐全</td><td>盐+150、钱+200、布+120</td><td>近海渔盐：海贸+20%，盐利翻倍</td><td>商贸流</td></tr>
+        <tr><td><b>青州</b></td><td>东方滨海·四季齐全</td><td>盐+180、铁+100、木+80</td><td>滨海：海船损耗-15%，冬春海雾</td><td>海贸流</td></tr>
+        <tr><td><b>冀州</b></td><td>北方边地·冬长夏短</td><td>粮+260、铁+160、马+80</td><td>大平原：粮产+15%，冬季昼短</td><td>农战/器械</td></tr>
+        <tr><td><b>幽州</b></td><td>北方边地·冬季偶发极夜</td><td>马+180、皮+120、粮+80</td><td>边郡：可招外族骑；极夜视野受限</td><td>骑兵流</td></tr>
+        <tr><td><b>并州</b></td><td>北方边地·高寒冬长</td><td>铁+200、马+100、木+100</td><td>山地：工坊+20%，行军-15%</td><td>器械/守势</td></tr>
+        <tr><td><b>凉州</b></td><td>西北荒漠·缺春秋过渡</td><td>马+160、玉+40、粮+60</td><td>荒漠：行军粮耗+40%，月相骤寒</td><td>骑兵/奇兵</td></tr>
+        <tr><td><b>益州</b></td><td>西南山原·无严冬</td><td>蜀锦+150、盐+120、粮+200</td><td>四塞山险：伏击+25%，出川路难</td><td>守势/弩兵</td></tr>
+        <tr><td><b>荆州</b></td><td>江南水网·夏长冬短</td><td>木+260、粮+180、药材+80</td><td>水网：水军+20%，陆运耗时+25%</td><td>水军/商贸</td></tr>
+        <tr><td><b>扬州</b></td><td>江南·四季齐全</td><td>木+220、盐+100、布+150</td><td>造船：海船产能+25%，长江天险</td><td>水军/商贸</td></tr>
+        <tr><td><b>交州</b></td><td>极南热带·<b>无冬季</b></td><td>香料+160、钱+120、粮+120</td><td>瘴气：夏季疫病翻倍；作物全年可耕</td><td>宝藏/骚扰</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- V3 -->
+  <section id="v3" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷三</span><h2 class="h2">开局配置、出生路径与多人联机</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <h3 class="h3 mb-2">双出生路径（城籍 vs 乡籍）</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>维度</th><th>城籍出生</th><th>乡籍出生</th></tr></thead>
+      <tbody>
+        <tr><td>初始资源</td><td>自带农田工坊经营权，初始1000粮</td><td>0资源，仅采集权</td></tr>
+        <tr><td>赋税</td><td>每月上缴15%</td><td>免税</td></tr>
+        <tr><td>监控</td><td>官府巡检全程记录</td><td>不受监控，可设暗动作</td></tr>
+        <tr><td>私产</td><td>超阈值被查抄</td><td>可藏兵藏粮</td></tr>
+        <tr><td>风险</td><td>违规即被通缉</td><td>定期遭山贼劫掠</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">按人数的开局配置</h3>
+    <p class="text-[14px] mb-2 text-[#6b6153]">由于实时推进，开局配置以「局时长度」标定；流速可在开局前统一设定（1×/2×/4×）。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>玩家数</th><th>每人初始</th><th>中立势力</th><th>局时建议</th></tr></thead>
+      <tbody>
+        <tr><td>2人对战</td><td>1主城+3据点，资源×1.3</td><td>山贼×6</td><td>速攻：游戏历半年</td></tr>
+        <tr><td>3—4人</td><td>1主城+2据点</td><td>山贼×8+外族×2</td><td>标准：游戏历1年</td></tr>
+        <tr><td>5—6人</td><td>1主城+1据点</td><td>山贼×10+外族×3</td><td>混战：游戏历2年</td></tr>
+        <tr><td>1人单机</td><td>1主城+2据点</td><td>全量AI三方</td><td>体验：游戏历1年</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="card rounded-2xl p-5"><div class="tag tag-red mb-2">外交动作</div><ul class="text-[15px] space-y-1.5 list-disc pl-5">
+        <li><b>结盟</b>：互不攻击、共享视野与驿站，可共同出兵。</li>
+        <li><b>宣战</b>：1个月内外交声望−40；攻城须提前1个日相公开宣战。</li>
+        <li><b>通商</b>：双方各得该路线关税50%，被截同损。</li>
+        <li><b>质子/联姻</b>：以人质或联姻换停战。</li>
+      </ul></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-blue mb-2">同步与暗动作</div><ul class="text-[15px] space-y-1.5 list-disc pl-5">
+        <li><b>实时同步</b>：所有玩家在同一时间轴同时运作，房主可统一暂停。</li>
+        <li><b>公开结算</b>：日相实时可见；重大结果于月末朔望大结算公示。</li>
+        <li><b>暗动作</b>：间谍/收买/断粮/纵火于<b>月相夜间</b>秘密提交，次日相公开结算并可能被察觉。</li>
+        <li><b>情报网</b>：布点后可探知动向，误差随布点时间递减。</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- V4 -->
+  <section id="v4" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷四</span><h2 class="h2">时间流速、昼夜交替与季节节律</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <h3 class="h3 mb-2">实时时间流速（核心规则）</h3>
+    <p class="mb-4">本作<b>不是回合制</b>。时间以真实时间连续流动——玩家随时可下令，生产、施工、行军、商队与战斗按真实时间同步推进、持续结算，不存在「轮到谁」的停顿。默认 <b>1 游戏日 ≈ 90 秒真实时间</b>（可 1×/2×/4× 变速、可暂停），标准局约等于游戏历 1 年，对应现实 2—3 小时。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>层级</th><th>构成</th><th>默认真实时长</th><th>主要作用</th></tr></thead>
+      <tbody>
+        <tr><td><b>相</b>（昼/夜）</td><td>日相 / 月相</td><td>昼约40s / 夜约20s</td><td>每约1分钟自动交替，切换可执行动作</td></tr>
+        <tr><td><b>日</b></td><td>1昼相 + 1月相</td><td>约90秒</td><td>基础节律单位（昼夜一轮）</td></tr>
+        <tr><td><b>月</b></td><td>15 日</td><td>约15分钟</td><td>月末「朔望大结算」：赋税/产出/到货/事件统一核清</td></tr>
+        <tr><td><b>季</b></td><td>3 月</td><td>约45分钟</td><td>季节更替，切换产出与行军修正</td></tr>
+        <tr><td><b>年</b></td><td>4季=12月</td><td>约3小时</td><td>标准局全程；速攻半年，混战两年</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="h3 mb-2">昼夜二相：日相 / 月相（狼人杀式交替）</h3>
+    <p class="mb-3">世界每约 1 分钟自动在<b>日相（白昼）</b>与<b>月相（黑夜）</b>间交替，如同狼人杀中「白天众人公开行动、夜里各自秘密行动」的节律。同一支部队，在白昼和黑夜能做、能看、能打的东西完全不同——这是本作最具辨识度的机制。</p>
+    <div class="grid md:grid-cols-2 gap-4 mb-6">
+      <div class="card phase-day rounded-2xl p-5"><div class="tag tag-gold mb-2">日相 · 昼（约40秒）</div><ul class="text-[14px] space-y-1.5 list-disc pl-5">
+        <li>内政建设、征税征调、商队通行</li>
+        <li>公开行军、外交谈判</li>
+        <li>正面攻城与野战结算</li>
+        <li class="text-[#8a6c26]"><b>视野全开</b>；夜行/死士战力−20%；侦察范围+100%</li>
+      </ul></div>
+      <div class="card phase-night rounded-2xl p-5"><div class="tag tag-blue mb-2">月相 · 夜（约20秒）</div><ul class="text-[14px] space-y-1.5 list-disc pl-5">
+        <li>暗动作：间谍/收买/断粮/纵火</li>
+        <li>夜袭、偷渡、伏兵布置</li>
+        <li>秘密调兵、隐匿撤离</li>
+        <li class="text-[#2f4a6d]"><b>视野减半</b>；多数兵种−15%，夜行/死士+25%；夜间暗令次日公开结算并可能被察觉</li>
+      </ul></div>
+    </div>
+    <div class="formula mb-6">战略含义：① 夜间是「以弱胜强」的窗口——夜袭、偷渡、断粮可撬动白天打不过的强敌；② 夜行动作成果须在次日日相「过堂」，被斥候或情报网发现即暴露；③ 夜行兵种在月相下价值被放大，夜战成为独立于兵力对比的一条打法。</div>
+
+    <h3 class="h3 mb-2">朔望大结算（月度七环节）</h3>
+    <p class="mb-3">世界持续运转，但每到「月」末（朔）执行一次全局大结算，把七个环节一次性核清；月中由系统按真实时间持续小步推进。运输在第3步、军事在第5步，意味着<b>「本旬产的粮，最早下月才能到前线」</b>——提前备粮是名将常识，截断对方第3步运输就能在第5步让其不战自溃。</p>
+    <div class="inkbox rounded-2xl p-5 mb-6">
+      <ol class="text-[15px] space-y-2 list-decimal pl-5 text-[#e6dcc4]">
+        <li><b>内政</b>：田庄/矿场/工坊产出，休耕/腐烂/硬上限递减（受季节系数影响）。</li>
+        <li><b>税收与商路</b>：关税、市税、专卖入账，走私结算。</li>
+        <li><b>运输</b>：按路线投送，扣损耗/抽税/判定截粮（受季节与昼相影响）。</li>
+        <li><b>生产</b>：工坊产军械、造船、修缮，扣原料。</li>
+        <li><b>军事</b>：行军/遭遇/决斗/野战/攻城/劫掠安抚（昼夜修正叠加）。</li>
+        <li><b>事件</b>：天象、随机事件、中立势力、民变匪籍。</li>
+        <li><b>外交与破裂</b>：盟约履行，声望变化，胜负检查，英雄生涯推进。</li>
+      </ol>
+    </div>
+
+    <h3 class="h3 mb-2">四季更替：各有好处与坏处</h3>
+    <p class="mb-3">每 3 个月为一季，四季循环、一年四季。季节不是装饰，而是同时改写「产出、行军、战斗、民心」的全局变量——每一季都给你好处，也同时给你坏处。</p>
+    <div class="scrollx mb-4"><table class="tb">
+      <thead><tr><th>季节</th><th>游戏历</th><th>好处（增益）</th><th>坏处（减益）</th></tr></thead>
+      <tbody>
+        <tr class="seas-sp"><td><b>春</b></td><td>第1—3月</td><td>春耕开犁：粮产+15%；河道解冻复航；招抚流民成本−20%</td><td>道路泥泞：行军耗时+20%；春疫初发，疫病概率+10%</td></tr>
+        <tr class="seas-su"><td><b>夏</b></td><td>第4—6月</td><td>夏收：粮产峰值+25%；漕运最快（水运损耗−10%）；伐木旺季+15%</td><td>酷暑：行军耗水+30%，重甲/骑兵战力−10%；汛期渡口封闭、水战风险+30%；疫病高发</td></tr>
+        <tr class="seas-au"><td><b>秋</b></td><td>第7—9月</td><td>秋收：粮产+30%；马匹肥壮：骑兵+10%；秋高气爽：行军+15%</td><td>秋汛犹存；岁末赋税压力集中，民心波动大</td></tr>
+        <tr class="seas-wi"><td><b>冬</b></td><td>第10—12月</td><td>农闲征徭：工程提速+30%；北方河冰可走冰面捷径；守城补给压力低</td><td>严寒：惧寒部队士气−20%、粮耗+20%；水路封冻漕运中断；木材与粮产停摆</td></tr>
+      </tbody>
+    </table></div>
+    <div class="formula">季节战术：春季宜种田养民、宜招抚，不宜远征；夏季宜漕运囤粮、宜守，慎打重甲骑兵正面仗；秋季是进攻黄金期（粮足、马壮、路好），决战多在此季；冬季宜工程与守城、宜走冰面奇袭，但须为惧寒部队备足皮裘与粮草。</div>
+
+    <h3 class="h3 mb-2 mt-6">地理气候相带：缺季、极昼与极夜</h3>
+    <p class="mb-3">天下并非处处四季分明、昼夜均等。不同气候相带的季节完整度与昼夜相完全不同——有的地方少一整季，有的地方会连日只有白昼（<b>极昼</b>），有的地方会连日只有黑夜（<b>极夜</b>）。谁掌握这些反常之地，谁就掌握一条别人打不出来的战术。</p>
+    <div class="scrollx"><table class="tb">
+      <thead><tr><th>气候相带</th><th>覆盖州域</th><th>季节完整度</th><th>昼夜相特征</th><th>特有规则</th></tr></thead>
+      <tbody>
+        <tr><td><b>中原季风区</b></td><td>司隶/豫/兖</td><td>四季齐全</td><td>昼夜均等（昼40s/夜20s）</td><td>基准区</td></tr>
+        <tr><td><b>东方滨海区</b></td><td>徐州/青州</td><td>四季齐全</td><td>昼夜均等</td><td>冬春海雾：昼相视野−20%</td></tr>
+        <tr><td><b>北方边地</b></td><td>冀/幽/并</td><td>冬长夏短（冬5月、夏1月）</td><td>冬季昼短夜长；冬至前后触发连续数日「极夜」</td><td>极夜期斥候失效，只能靠情报网；夏季短暂开战窗</td></tr>
+        <tr><td><b>西北荒漠</b></td><td>凉州</td><td>缺春/秋过渡（直接夏冬切换）</td><td>昼夜温差极大：昼相酷热、月相骤寒</td><td>昼相行军耗水+40%；月相非耐寒部队士气−15%</td></tr>
+        <tr><td><b>西南山原</b></td><td>益州</td><td>春秋相连，无严冬</td><td>云雾多：昼相视野−30%</td><td>山雾、瘴气；伏击加成高</td></tr>
+        <tr><td><b>江南水网</b></td><td>荆州/扬州</td><td>四季齐全，夏长冬短</td><td>昼夜均等</td><td>梅雨延长汛期</td></tr>
+        <tr><td><b>极南热带</b></td><td>交州/南中</td><td><b>无冬季</b>（仅春/夏/秋）</td><td>昼长夜短，夜相仅约10秒</td><td>作物全年可耕；夏季疫病概率翻倍</td></tr>
+        <tr><td><b>塞外极北/瀚海</b></td><td>北境外</td><td><b>无夏季</b></td><td>冬极夜（连日仅月相）、夏极昼（连日仅日相）</td><td>冰封捷径；极昼/极夜事件改写视野与作息</td></tr>
+      </tbody>
+    </table></div>
+    <div class="formula mt-4">三种最反常的战场：① <b>极夜之地</b>——连日只有月相，白天不存在，斥候与远程失效，夜袭与死士主宰战局；② <b>极昼之地</b>——连日只有日相，夜行暗动作全线失效，一切阴谋摊在阳光下，正面决战的舞台；③ <b>无冬之地</b>（交州）——终年可耕、恢复快，但夏季瘴气使疫病翻倍，大军久驻即崩。「去哪儿打、什么时候打」与「带多少兵」同等重要。</div>
+  </section>
+
+  <!-- V5 -->
+  <section id="v5" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷五</span><h2 class="h2">资源体系与经济闭环</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">资源分三层：<b>六大基础</b>（决定能不能活）、<b>九类战略</b>（决定能不能强）、<b>稀有资源</b>（决定能不能翻盘）。每种都有「内政产出/掠夺/中立获取」三源。纯种田被压制、纯抢劫会崩盘——掠夺收益=目标当月产出×1.5，但被反复掠夺的据点会<b>焦土化</b>（产出永久−20%，叠3层）。</p>
+    <h3 class="h3 mb-2">六大基础资源</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>资源</th><th>用途</th><th>主产地</th><th>掠夺获取</th><th>中立获取</th></tr></thead>
+      <tbody>
+        <tr><td><b>粮</b></td><td>养兵/养民/行军/赈济</td><td>屯田区/灌区</td><td>劫粮仓/抢粮车</td><td>流民营/野田庄</td></tr>
+        <tr><td><b>钱</b></td><td>招募/外交/修城</td><td>都会/关津/专卖</td><td>劫富室/山贼金库</td><td>遗迹/商会分红</td></tr>
+        <tr><td><b>铁</b></td><td>兵器/甲胄/器械/城防</td><td>铁矿/冶铁坊</td><td>拆工坊/缴军械</td><td>野矿/废铁堆</td></tr>
+        <tr><td><b>木</b></td><td>造船/筑城/器械</td><td>林场/船屯</td><td>烧林场/夺船料</td><td>野林/漂流木</td></tr>
+        <tr><td><b>布</b></td><td>军服/军旗/硬通货</td><td>织室/锦官</td><td>劫织坊/夺锦</td><td>中立织户</td></tr>
+        <tr><td><b>马</b></td><td>骑兵/驿站/驮力</td><td>官牧场</td><td>夺马厩/劫马群</td><td>外族交换/赠与</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">内政三种制度</h3>
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="card rounded-2xl p-5"><div class="tag tag-green mb-2">屯田制</div><p class="text-[15px]">官给地牛，官六民四/自备对半，产出稳定但屯民士气低，怕被劫粮仓。</p></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-blue mb-2">租调制</div><p class="text-[15px]">按户征绢粮，钱粮双收税基广，但灾年易掉民心。</p></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-gold mb-2">专卖+商税</div><p class="text-[15px]">盐铁专卖+关津税+锦税，钱最猛但依赖商路，商路一断收入腰斩。</p></div>
+    </div>
+    <h3 class="h3 mb-2">赋税/休耕/腐烂/硬上限</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>赋税链</b>：乡→县→郡层层上缴15%；民变/匪籍地块税率为0。</li>
+      <li><b>休耕</b>：农田连续丰收3个月后第4个月休耕，产出减半（冬季本身不产粮，不计入）。</li>
+      <li><b>腐烂</b>：粮草超存储上限(5000)部分每月损耗10%，夏季加剧至15%。</li>
+      <li><b>硬上限</b>：单类资源超8000后超出部分收益×0.5，杜绝无限囤积。</li>
+    </ul>
+  </section>
+
+  <!-- V6 -->
+  <section id="v6" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷六</span><h2 class="h2">合成与工坊：从原料到军力</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">资源必须经过「工坊」才能变成战斗力。每道配方需同时满足：<b>技术</b>（研发树）+<b>人才</b>（名匠/能吏）+<b>原料</b>+<b>建筑</b>。名匠坐镇的工坊产出×1.5且解锁高级配方——「抢人比抢地更值钱」。</p>
+    <h3 class="h3 mb-2">合成配方核心清单</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>产物</th><th>原料</th><th>技术</th><th>人才</th><th>增益</th></tr></thead>
+      <tbody>
+        <tr><td><b>百炼钢/环首刀</b></td><td>铁×3+木炭×1</td><td>炒钢法</td><td>名匠</td><td>步兵攻击+20%</td></tr>
+        <tr><td><b>元戎连弩</b></td><td>铁×2+木×2+筋×1</td><td>连弩图纸</td><td>巧思工匠</td><td>一次十矢，火力×2</td></tr>
+        <tr><td><b>霹雳车</b></td><td>木×4+铁×1</td><td>机械配重</td><td>机械良匠</td><td>城墙耐久-35%</td></tr>
+        <tr><td><b>楼船</b></td><td>木×8+桐油灰×2+铁×2</td><td>水密隔舱</td><td>大匠+船屯</td><td>载3000人旗舰</td></tr>
+        <tr><td><b>蒙冲</b></td><td>木×3+牛皮×2+桐油×1</td><td>皮蒙船背</td><td>船匠</td><td>防箭矢，冲撞突袭</td></tr>
+        <tr><td><b>木牛流马</b></td><td>木×4+铁×1</td><td>山地运输改良</td><td>巧匠</td><td>山路运力+50%，耗粮-40%</td></tr>
+        <tr><td><b>龙骨水车</b></td><td>木×2+铁×1</td><td>提水机械</td><td>机械良匠</td><td>灌区产量+25%</td></tr>
+        <tr><td><b>三合土城砖</b></td><td>土×4+石灰×2+蛎灰×1</td><td>高温烧制</td><td>建筑大匠</td><td>城防+40%，防火</td></tr>
+        <tr><td><b>蜀锦锦甲</b></td><td>丝×3+蜀锦×1</td><td>提花织造</td><td>织锦女工</td><td>箭矢伤害-30%，可作硬通货</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- V7 -->
+  <section id="v7" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷七</span><h2 class="h2">运输网络：载具、干线与中转站</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">「能打多远」取决于「运得到多远」。陆运损耗动辄40—50%，水运仅8—18%——强权崛起的背后是「以水为主干、以陆为支线、以中转站为节点」的运输网。又因时间实时流动，运输按里程与载具速度持续行进，冬季封冻、夏季顺水、夜相停摆都会实时影响抵达时刻。</p>
+    <h3 class="h3 mb-2">载具参数</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>载具</th><th>载量</th><th>速度(里/日)</th><th>适用地形</th><th>损耗率</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><b>挑夫/驮队</b></td><td>小</td><td>12</td><td>山道/栈道</td><td>40-50%</td><td>唯一能过绝险；夜相行军减半</td></tr>
+        <tr><td><b>木牛流马</b></td><td>中</td><td>20</td><td>山地缓坡</td><td>22-30%</td><td>运力+50%、耗粮-40%</td></tr>
+        <tr><td><b>辎重车</b></td><td>中</td><td>26</td><td>官道/平原</td><td>25-35%</td><td>标准陆运</td></tr>
+        <tr><td><b>漕船</b></td><td>大</td><td>顺水60/逆水24</td><td>内河/运河</td><td>8-12%</td><td>主力运粮；冬季封冻停航</td></tr>
+        <tr><td><b>海船</b></td><td>极大</td><td>40-60</td><td>海洋</td><td>12-18%</td><td>隔舱抗沉，受季风风暴影响</td></tr>
+      </tbody>
+    </table></div>
+    <div class="card rounded-2xl p-4 mb-6">
+      <div class="text-[13px] tracking-widest text-[#8a8172] mb-3">运输损耗对比（每千里基准）</div>
+      <div id="barRoute" style="height:280px;width:100%"></div>
+    </div>
+    <h3 class="h3 mb-2">32 条主干线（节选全量）</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>编号</th><th>起点→终点</th><th>类别</th><th>里程</th><th>耗时</th><th>损耗</th><th>风险</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">G01</td><td>邺城→许昌</td><td>水陆联运</td><td>700</td><td>2日</td><td>12%</td><td>低</td></tr>
+        <tr><td class="mono">G05</td><td>洛阳→长安</td><td>官道崤函道</td><td>850</td><td>2日</td><td>20%</td><td>高(潼关)</td></tr>
+        <tr><td class="mono">G12</td><td>合肥→建业</td><td>水路濡须—巢肥</td><td>900</td><td>2日</td><td>12%</td><td>高(翻坝)</td></tr>
+        <tr><td class="mono">G18</td><td>汉中→成都</td><td>栈道金牛道</td><td>900</td><td>4日</td><td>35%</td><td>极高</td></tr>
+        <tr><td class="mono">G20</td><td>汉中→祁山</td><td>山道祁山道</td><td>900</td><td>4日</td><td>22%</td><td>中(最省粮)</td></tr>
+        <tr><td class="mono">S01</td><td>广陵→辽东</td><td>海路</td><td>2000</td><td>3日</td><td>12%</td><td>高</td></tr>
+        <tr><td class="mono">S03</td><td>番禺→扶南</td><td>海路南洋</td><td>3000</td><td>5日</td><td>18%</td><td>极高</td></tr>
+      </tbody>
+    </table></div>
+    <p class="text-[13px] text-[#8a8172]">完整32条主干线（G01-G24内水/S01-S05海路/X01-X04跨州山道）与63条按州分组支线，见 DOCX 版本卷七。</p>
+    <h3 class="h3 mb-2 mt-5">中转站体系</h3>
+    <div class="scrollx"><table class="tb">
+      <thead><tr><th>类型</th><th>功能</th><th>典型地点</th></tr></thead>
+      <tbody>
+        <tr><td><b>邸阁/仓城</b></td><td>储粮转运，物流的「电池」</td><td>许下屯田仓、汉中仓</td></tr>
+        <tr><td><b>驿站</b></td><td>换马传信押送；断驿=失联</td><td>洛阳四方驿道节点</td></tr>
+        <tr><td><b>渡口/津</b></td><td>水陆换乘瓶颈，守津可断南北；冬季冰封可走冰面</td><td>白马津、孟津、蒲阪津</td></tr>
+        <tr><td><b>船闸/翻坝</b></td><td>跨分水岭；江淮线命门</td><td>巢肥运河将军岭段</td></tr>
+        <tr><td><b>军屯堡</b></td><td>边地就地补给缩半径</td><td>祁山屯田、淮南屯区</td></tr>
+        <tr><td><b>商埠/市镇</b></td><td>交易抽税+情报节点</td><td>洛阳、交州港市</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- V8 -->
+  <section id="v8" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷八</span><h2 class="h2">关隘、天险与战略城池</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">关隘同时叠加三重属性：<b>军事咽喉</b>（守方加成）+<b>交通节点</b>（控它才能走这条路）+<b>经济卡口</b>（对商队抽税）。一处关口，三种收益。</p>
+    <h3 class="h3 mb-2">核心关隘</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>关隘</th><th>位置</th><th>守方加成</th><th>核心作用</th><th>破法</th></tr></thead>
+      <tbody>
+        <tr><td><b>潼关</b></td><td>黄河秦岭之间</td><td>+60%</td><td>关中中原唯一锁钥</td><td>绕蒲阪津偷渡</td></tr>
+        <tr><td><b>剑阁</b></td><td>大/小剑山</td><td>+80%</td><td>蜀地北方最后门户</td><td>正面无解，须绕阴平</td></tr>
+        <tr><td><b>函谷关</b></td><td>崤山峡谷</td><td>+55%</td><td>秦地东大门</td><td>迂回</td></tr>
+        <tr><td><b>虎牢关</b></td><td>洛阳东</td><td>+40%</td><td>洛阳东面屏障</td><td>断粮/策反</td></tr>
+        <tr><td><b>雁门关</b></td><td>并州北</td><td>+50%</td><td>防草原骑兵南下</td><td>骑兵迂回</td></tr>
+        <tr><td><b>濡须口</b></td><td>濡须山七宝山</td><td>水战+40%</td><td>江淮水路咽喉</td><td>枯水期强攻</td></tr>
+        <tr><td><b>街亭</b></td><td>陇右山间</td><td>+35%</td><td>控水源与陇右道</td><td>断水即破</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">战略城池</h3>
+    <div class="scrollx"><table class="tb">
+      <thead><tr><th>城池</th><th>定位</th><th>经济</th><th>军事</th><th>特色</th><th>短板</th></tr></thead>
+      <tbody>
+        <tr><td><b>洛阳</b></td><td>天下之中</td><td>★★★★★</td><td>★★★★</td><td>八关拱卫</td><td>四面受敌</td></tr>
+        <tr><td><b>长安</b></td><td>关中西都</td><td>★★★★</td><td>★★★★★</td><td>四塞之固</td><td>粮赖水利</td></tr>
+        <tr><td><b>邺城</b></td><td>北方水运枢纽</td><td>★★★★★</td><td>★★★★</td><td>铜雀三台/冶铁</td><td>无天然险</td></tr>
+        <tr><td><b>襄陽</b></td><td>南北十字路口</td><td>★★★★</td><td>★★★★★</td><td>汉水枢纽</td><td>被围水断</td></tr>
+        <tr><td><b>成都</b></td><td>天府之都</td><td>★★★★★</td><td>★★★★</td><td>蜀锦/井盐/都江堰</td><td>出川路难</td></tr>
+        <tr><td><b>建业</b></td><td>江东首府</td><td>★★★★★</td><td>★★★★</td><td>造船/海贸</td><td>北岸无险</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- V9 -->
+  <section id="v9" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷九</span><h2 class="h2">行军、兵种与战斗推演</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <h3 class="h3 mb-2">体力—精力—补给线三重约束</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px] mb-6">
+      <li><b>体力</b>：上限10点；平地1/格、官道0.5、山林水泽2；每约15分钟（1月）回3（己方地5），<b>仅日相恢复</b>。</li>
+      <li><b>精力</b>：上限6点；单日连续行军&gt;3格每多1格耗1点精力，见底进入「疲敝」防御−2。</li>
+      <li><b>补给线</b>：部队到己方城最短通路；畅通耗50粮/月，被切断翻倍，连续1月被切断判定溃散。</li>
+      <li><b>自由分兵</b>：可拆2—3小队，独立算体力/精力/补给。</li>
+    </ul>
+    <h3 class="h3 mb-2">五行兵种克制</h3>
+    <div class="grid md:grid-cols-2 gap-6 mb-6 items-center">
+      <div class="card rounded-2xl p-4">
+        <div class="text-[13px] tracking-widest text-[#8a8172] mb-2">五行克制轮</div>
+        <svg viewBox="0 0 340 340" class="w-full h-auto">
+          <circle cx="170" cy="170" r="118" fill="none" stroke="#e3d8c4" stroke-width="1.4" stroke-dasharray="4 6"/>
+          <g font-family="Songti SC, serif" text-anchor="middle" font-size="18">
+            <circle cx="170" cy="48" r="36" fill="#f8f1dd" stroke="#e6d6ad"/><text x="170" y="46" fill="#8a6c26" font-weight="700">金</text><text x="170" y="66" font-size="11" fill="#6b6355">重甲器械</text>
+            <circle cx="286" cy="132" r="36" fill="#eef4ea" stroke="#c9dcc6"/><text x="286" y="130" fill="#3f6b45" font-weight="700">木</text><text x="286" y="150" font-size="11" fill="#6b6355">轻步藤甲</text>
+            <circle cx="242" cy="268" r="36" fill="#eef2f6" stroke="#c7d6e8"/><text x="242" y="266" fill="#2f4a6d" font-weight="700">水</text><text x="242" y="286" font-size="11" fill="#6b6355">水军死士</text>
+            <circle cx="98" cy="268" r="36" fill="#faece9" stroke="#e9c8c1"/><text x="98" y="266" fill="#a8372c" font-weight="700">火</text><text x="98" y="286" font-size="11" fill="#6b6355">弓弩火攻</text>
+            <circle cx="54" cy="132" r="36" fill="#f7f0e6" stroke="#e3d8c4"/><text x="54" y="130" fill="#7a5a2a" font-weight="700">土</text><text x="54" y="150" font-size="11" fill="#6b6355">陷阵城防</text>
+          </g>
+          <text x="170" y="176" font-size="12" fill="#8a8172" text-anchor="middle">金克木 · 木克土 · 土克水</text>
+          <text x="170" y="194" font-size="12" fill="#8a8172" text-anchor="middle">水克火 · 火克金</text>
+        </svg>
+      </div>
+      <div class="card rounded-2xl p-4">
+        <div class="text-[13px] tracking-widest text-[#8a8172] mb-2">兵种属性对比</div>
+        <div id="radarUnit" style="height:300px;width:100%"></div>
+      </div>
+    </div>
+    <div class="scrollx"><table class="tb">
+      <thead><tr><th>兵种</th><th>五行</th><th>定位</th><th>克制</th><th>被克</th><th>进化路径</th></tr></thead>
+      <tbody>
+        <tr><td><b>乡勇/轻步兵</b></td><td>木</td><td>山地穿插</td><td>水</td><td>金</td><td>乡勇→敢死→陷阵</td></tr>
+        <tr><td><b>甲士/重甲兵</b></td><td>金</td><td>正面结阵</td><td>木</td><td>火</td><td>甲士→重甲→铁壁</td></tr>
+        <tr><td><b>强弩/连弩兵</b></td><td>火</td><td>远程压制</td><td>金</td><td>木</td><td>弓手→强弩→连弩</td></tr>
+        <tr><td><b>骁骑/铁骑</b></td><td>火</td><td>机动突击劫粮</td><td>木</td><td>土</td><td>轻骑→骁骑→铁骑</td></tr>
+        <tr><td><b>水军</b></td><td>水</td><td>控江封锁登陆</td><td>火(岸)</td><td>土</td><td>走舸→斗舰→楼船</td></tr>
+        <tr><td><b>器械兵</b></td><td>金</td><td>攻城破城</td><td>土</td><td>火</td><td>冲车→投石→霹雳车</td></tr>
+        <tr><td><b>陷阵/重盾</b></td><td>土</td><td>破阵护械</td><td>水</td><td>火</td><td>刀盾→大盾→陷阵营</td></tr>
+        <tr><td><b>死士/夜行斥候</b></td><td>水</td><td>夜袭断粮偷渡（月相专属）</td><td>任何夜间目标</td><td>日相正面</td><td>游侠→死士→夜枭</td></tr>
+      </tbody>
+    </table></div>
+    <p class="text-[13px] text-[#8a8172] mt-3">战力 = 兵力 × 兵种基础值 × 克制系数(克×1.5/被克×0.7) × 地形系数 × 士气系数 × 后勤系数 × <b>昼夜系数 × 季节系数</b></p>
+  </section>
+
+  <!-- V10 -->
+  <section id="v10" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷十</span><h2 class="h2">攻城、城防与劫掠/安抚</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <h3 class="h3 mb-2">城防四级</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>等级</th><th>城防值</th><th>解锁</th><th>修筑消耗</th></tr></thead>
+      <tbody>
+        <tr><td>一级·夯土城</td><td>100</td><td>城门、壕沟</td><td>土×20、木×10</td></tr>
+        <tr><td>二级·砖石城</td><td>180</td><td>女墙、角楼</td><td>土×40、石灰×20、铁×10</td></tr>
+        <tr><td>三级·三合土坚城</td><td>300</td><td>瓮城、马面、内墙</td><td>土×80、石灰×40、蛎灰×20、钱×500</td></tr>
+        <tr><td>四级·关隘雄城</td><td>450</td><td>多重门、闸门、水门</td><td>资源×2 + 名匠坐镇</td></tr>
+      </tbody>
+    </table></div>
+    <div class="formula mb-6">攻城与昼夜/季节强相关：<b>夜袭</b>（月相强攻）可降低守军警觉、提高云梯成功率；<b>冬季</b>河道封冻，水门与护城河形同虚设、城防加成下降；<b>夏季</b>汛期可放水灌城、放大水攻。善用相位与季节窗口，别一味硬啃。</div>
+    <h3 class="h3 mb-2">拔城三打法</h3>
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="card rounded-2xl p-5"><div class="tag tag-red mb-2">速攻</div><p class="text-[15px]">趁援军未至，云梯+冲车强行破门。代价伤亡大。</p></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-blue mb-2">围困</div><p class="text-[15px]">断粮道、断水源、断援军，耗到粮尽。代价时间长易被反。</p></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-gold mb-2">攻心</div><p class="text-[15px]">策反守将、流言、内应。受外交声望影响；月相下成功率更高。</p></div>
+    </div>
+    <div class="inkbox rounded-2xl p-5 mb-4">
+      <div class="h3 text-[#f3ead9]">劫掠 vs 安抚（破城必二选一）</div>
+      <ul class="text-[15px] mt-2 space-y-2 text-[#e6dcc4] list-disc pl-5">
+        <li><b>劫掠</b>：获该城存量80%；民心归0；攻方记「匪籍」1个月（全图巡检队追击）；每3月触发民变。</li>
+        <li><b>安抚</b>：付自身存量20%赈济；民心+40；≥80解锁隐藏英雄/支线。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- V11 -->
+  <section id="v11" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷十一</span><h2 class="h2">英雄、卡牌与传承循环</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">英雄不靠抽卡刷新，而与<b>探索进度、民心值、剧情完成度</b>挂钩——安抚高民心得名将、探索废墟得隐士、联姻外族得勇士。英雄走完 3 季生涯（青年1季+壮年1季+暮年1季，约9月）退役转化为<b>传承卡</b>（1项专属技能+30%基础属性），后代可跨局召唤。</p>
+    <div class="grid md:grid-cols-3 gap-4 mb-6">
+      <div class="card rounded-2xl p-5"><div class="tag tag-green mb-2">青年</div><p class="text-[15px]">1季（约3月），成长×2，决斗+2</p></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-red mb-2">壮年</div><p class="text-[15px]">1季，属性峰值，决斗+3</p></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-blue mb-2">暮年</div><p class="text-[15px]">1季，属性每月-1，决斗+1；走完即退役传承</p></div>
+    </div>
+    <h3 class="h3 mb-2">技能卡牌三层</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>全局卡</b>：影响整局走势（大旱/瘟疫/河道改道），消耗高、窗口窄、持续数月。</li>
+      <li><b>局部卡</b>：作用于指定战场（伏兵四起/断水围城/火攻联营）；许多限定在月相或特定季节生效。</li>
+      <li><b>战术/规则破坏卡</b>：美人计、声东击西、破釜沉舟（翻盘）、顺手牵羊、过河拆桥；强势卡必附当代价。</li>
+    </ul>
+  </section>
+
+  <!-- V12 -->
+  <section id="v12" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷十二</span><h2 class="h2">天时地利：昼夜、季节与气候对推演的影响</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="mb-4">本作把「天时」拆成三个可变、可预期的要素——<b>昼夜相位</b>（日相/月相）、<b>季节</b>（春夏秋冬）、<b>地理气候</b>（相带与特殊现象）。三者叠加，共同决定「看得见什么、做得了什么、打得出多少战力、运得到多少粮」。玩家不是被动承受天气，而是主动挑选窗口：等一个满月夜偷袭，等一个秋高马肥的季节决战，把敌人拖进冬天或极夜再打。</p>
+    <h3 class="h3 mb-2">昼夜相 × 兵种修正矩阵</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>兵种/动作</th><th>日相修正</th><th>月相修正</th><th>视野</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>甲士/重甲兵</td><td>×1.0</td><td>×0.85</td><td>日相全开</td><td>夜战结阵易乱</td></tr>
+        <tr><td>强弩/连弩兵</td><td>×1.0</td><td>×0.8</td><td>日相+100%</td><td>夜间难瞄准</td></tr>
+        <tr><td>骁骑/铁骑</td><td>×1.0</td><td>×0.9</td><td>日相全开</td><td>夜袭劫粮尚可，夜战略降</td></tr>
+        <tr><td>水军</td><td>×1.0</td><td>×0.95</td><td>日相全开</td><td>夜渡/偷渡有奇效</td></tr>
+        <tr><td><b>死士/夜行斥候</b></td><td>×0.8</td><td><b>×1.25</b></td><td>月相不减</td><td>唯月相专属的打法核心</td></tr>
+        <tr><td>攻城/野战胜负结算</td><td>正常公开结算</td><td>夜袭加成+25%</td><td>—</td><td>夜袭成功可打乱守军</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">季节 × 经济 / 军事修正矩阵</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>季节</th><th>粮产系数</th><th>漕运/水运</th><th>行军/战力</th><th>民心与士气</th></tr></thead>
+      <tbody>
+        <tr><td><b>春</b></td><td>×1.15</td><td>解冻复航，损耗−5%</td><td>泥泞：耗时+20%</td><td>民心+5/月；招抚成本−20%</td></tr>
+        <tr><td><b>夏</b></td><td>×1.25</td><td>最快，损耗−10%</td><td>酷暑：耗水+30%，重甲/骑−10%</td><td>疫病高发，民心易降</td></tr>
+        <tr><td><b>秋</b></td><td>×1.30</td><td>秋汛略阻，损耗+5%</td><td>秋高：行军+15%，骑兵+10%</td><td>岁末税压，民心波动</td></tr>
+        <tr><td><b>冬</b></td><td>×0（停摆）</td><td>封冻停航</td><td>严寒：惧寒士气−20%，粮耗+20%</td><td>守城补给压力低</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">地理气候特殊现象</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px] mb-6">
+      <li><b>极夜</b>（幽州北境/塞外）：冬至前后连续数日只有月相；斥候与远程失效，夜袭与死士主宰，守方极难被常规攻城。</li>
+      <li><b>极昼</b>（塞外夏季）：连续数日只有日相，夜间暗动作全线失效，一切阴谋摊在阳光下，正面决战的舞台。</li>
+      <li><b>无冬之地</b>（交州）：终年可耕、兵力恢复快，但夏季瘴气使疫病概率翻倍，大军久驻即崩。</li>
+      <li><b>昼夜温差</b>（凉州）：昼相酷热（耗水+40%），月相骤寒（非耐寒部队士气−15%），扎营选址与皮裘储备决定成败。</li>
+      <li><b>山雾</b>（益州）：昼相视野−30%，伏击与突袭成功率提升；结合山险，易守难攻。</li>
+      <li><b>海雾与季风</b>（徐/青/沿海）：冬春海雾使昼相视野−20%；夏季季风利南下、冬季利北上，海路航速与风向挂钩。</li>
+    </ul>
+    <h3 class="h3 mb-2">天象事件与随机事件卡</h3>
+    <p class="mb-3">除三要素的常规修正外，还会按时间随机触发天象与事件，按月结算时统一判定，为战局注入变数，但不会抹平玩家的策略差距。</p>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>天象（每约1月判定一次）</b>：蝗灾（农田产出−30%，持续1月）、丰收（+30%，持续1月）、洪水（水泽格内部队粮草−50%）、风调雨顺（全图民心+10）。</li>
+      <li><b>随机事件卡（示例8张）</b>：河决、蝗灾、名匠来投、外族内迁、疫病流行、商路劫案、秘藏现世、朝贡使团。</li>
+    </ul>
+  </section>
+
+  <section id="v13" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷十三</span><h2 class="h2">中立势力（剿、买、盟三选一）</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <div class="scrollx"><table class="tb">
+      <thead><tr><th>势力</th><th>出现地</th><th>剿灭收益</th><th>收买代价</th><th>结盟价值</th><th>风险</th></tr></thead>
+      <tbody>
+        <tr><td><b>山贼寨</b></td><td>山地要道</td><td>金库+俘兵</td><td>钱粮少量</td><td>眼线、劫敌商队</td><td>未剿常态化劫路</td></tr>
+        <tr><td><b>外族部落</b></td><td>北境西陲</td><td>马匹+骑兵</td><td>钱+布/盐</td><td>换马借兵联姻</td><td>激怒后南下报复</td></tr>
+        <tr><td><b>流民营</b></td><td>荒地灾区</td><td>人口+少量粮</td><td>粮中量</td><td>招为民屯</td><td>不管成新贼源</td></tr>
+        <tr><td><b>商会/邸店</b></td><td>都会关津</td><td>货物+钱</td><td>入股</td><td>通商路、换情报</td><td>商路被截收益归零</td></tr>
+        <tr><td><b>遗迹/秘藏</b></td><td>交州益州深地</td><td>稀有资源图纸</td><td>—</td><td>—</td><td>探索伤亡迷路</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="v14" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷十四</span><h2 class="h2">增益与减益一览</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <h3 class="h3 mb-2">Buff</h3>
+        <div class="scrollx"><table class="tb">
+          <thead><tr><th>增益</th><th>来源</th><th>效果</th></tr></thead>
+          <tbody>
+            <tr><td>以逸待劳</td><td>守城满1月</td><td>防御+20%</td></tr>
+            <tr><td>漕运畅通</td><td>控整条水路</td><td>粮运损耗-50%（冬季失效）</td></tr>
+            <tr><td>屯田丰稔</td><td>灌区+翻车</td><td>粮产+25%</td></tr>
+            <tr><td>名匠坐镇</td><td>工坊配名匠</td><td>军械产出×1.5</td></tr>
+            <tr><td>盐铁专卖</td><td>控盐井/铁官</td><td>该州税收+100%</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3 class="h3 mb-2">Debuff</h3>
+        <div class="scrollx"><table class="tb">
+          <thead><tr><th>减益</th><th>来源</th><th>效果</th></tr></thead>
+          <tbody>
+            <tr><td>粮尽</td><td>粮仓见底</td><td>士气每月-20%，3月溃散</td></tr>
+            <tr><td>焦土</td><td>被反复掠夺</td><td>产出-20%叠3层</td></tr>
+            <tr><td>疫病</td><td>无药材+大军聚集</td><td>兵力每月-8%</td></tr>
+            <tr><td>严寒</td><td>冬季/北方行军</td><td>惧寒士气-20%，粮耗+20%</td></tr>
+            <tr><td>瘴气</td><td>交州夏季驻军</td><td>疫病翻倍，兵力每月-5%</td></tr>
+            <tr><td>背盟</td><td>撕毁盟约</td><td>声望-40（1个月）</td></tr>
+            <tr><td>疲敝</td><td>精力见底</td><td>防御-2，强停移动</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- V15 -->
+  <section id="v15" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷十五</span><h2 class="h2">胜负条件与世界迭代</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <div class="grid md:grid-cols-2 gap-4 mb-6">
+      <div class="card rounded-2xl p-5"><div class="tag tag-red mb-2">硬胜利</div><p class="text-[15px]">占领≥6个州核心城池，完成天下统一。</p></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-gold mb-2">软胜利</div><p class="text-[15px]">集齐9块传国玉玺残片触发「奉天承运」，哪怕地盘最小也翻盘。</p></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-blue mb-2">人口胜利</div><p class="text-[15px]">累计统治≥51%人口（部分模式）。</p></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-green mb-2">终局判定</div><p class="text-[15px]">游戏历1年（约现实180分钟）到点未分胜负，州力值最高者胜。</p></div>
+    </div>
+    <h3 class="h3 mb-2">单局四季四阶段节奏</h3>
+    <ol class="space-y-2">
+      <li class="card rounded-xl px-4 py-3"><b>① 开局（第1季初·首月）</b>：选出生、摸地形与气候、抢第一批中立点。</li>
+      <li class="card rounded-xl px-4 py-3"><b>② 扩张（第1—2季）</b>：接壤冲突爆发，争夺关隘与商路节点，先完成水陆联运者先起量。</li>
+      <li class="card rounded-xl px-4 py-3"><b>③ 对峙（第3季）</b>：秋高马肥进入关隘拉锯与粮道破袭，联盟背刺集中出现，决战多在本季。</li>
+      <li class="card rounded-xl px-4 py-3"><b>④ 收官（第4季）</b>：冬季大军团决战或围困灭国，比拼谁的后勤与冬装没崩。</li>
+    </ol>
+    <div class="inkbox rounded-2xl p-5 mt-6">
+      <div class="h3 text-[#f3ead9]">世界迭代（不是生硬清零）</div>
+      <p class="text-[15px] mt-2 text-[#e6dcc4]">一局结束后触发天下重构：① 地图重生成——遗迹资源点重新刷新，气候分区每局不同；② 英雄换代——本局战死/退役英雄以新身份登场；③ 跨局保留——传承卡与探索成就永久保留，单局资源地盘清零。</p>
+    </div>
+  </section>
+
+  <!-- V16 -->
+  <section id="v16" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷十六</span><h2 class="h2">版本路线、公平与商业化</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <h3 class="h3 mb-2">三步走路线</h3>
+    <ol class="list-decimal pl-6 space-y-1 text-[15px] mb-6">
+      <li><b>V1.0 单机先行</b>（Steam，人机对抗）：13州全落地+实时昼夜季节+双出生+三重约束+劫掠民心匪籍+40名英雄+双胜利+AI三类对手，2—3小时单局。</li>
+      <li><b>V1.1 局域网联机</b>（最多9人实时同轴）→ <b>V1.2 传承成就系统</b> → <b>V2.0 全球匹配+世界重构循环</b>。</li>
+      <li><b>换皮矩阵</b>：春秋/宋/拿破仑/剑与魔法等，共用底层框架。</li>
+    </ol>
+    <h3 class="h3 mb-2">公平落地</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li>单局内无付费战力差，付费点全在外观（皮肤/特效/地图装饰）。</li>
+      <li>人人独立势力，不依附大盟。</li>
+      <li>几人至几十人小服+单局独立进程+服务端权威校验，硬件运维成本远低于万人同服。</li>
+      <li>单机买断+DLC；联机外观付费；AI 演算放客户端本地。</li>
+    </ul>
+  </section>
+
+  <!-- V17 -->
+  <section id="v17" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷十七</span><h2 class="h2">风险、原创性与落地建议</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <div class="inkbox rounded-2xl p-5 mb-6">
+      <div class="h3 text-[#f3ead9]">最关键命题：爽感需要 MVP 验证</div>
+      <p class="text-[15px] mt-2 text-[#e6dcc4]">三个待验证命题：实时推进（无回合停顿）能否让玩家获得掌控感而非手忙脚乱；昼夜/季节系统是增加深度还是增加负担；短单局（2—3h）能否容纳深度博弈。建议先做最小可行版本跑通「出生—发育—昼夜行军—抉择—结算」主循环，再决定是否投入全量内容。核心原则：前期理解规则的成本必须低于游戏给出的爽感（智力快感+视觉快感+逆转情绪快感）。</p>
+    </div>
+    <h3 class="h3 mb-2">知识产权与开发优先级</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li>数值/界面/美术/音效/录屏分别著作权登记；留存全版本研发日志，必要时做时间戳存证。实时昼夜/季节系统是核心差异化资产，重点登记。</li>
+      <li>遇换皮侵权并行主张著作权+反不正当竞争。</li>
+      <li><b>开发优先级</b>：①实时时间系统与昼夜季节引擎 → ②疆域分层与出生选择 → ③行军补给与资源循环 → ④劫掠/民心 → ⑤运输网络与合成工坊 → ⑥英雄生涯与传承 → ⑦天时地利与卡牌 → ⑧关隘兵种与攻城 → ⑨世界迭代与联机。</li>
+      <li>数值先行、美术后置；核心数值全走 JSON 配置，便于迭代平衡。</li>
+    </ul>
+  </section>
+
+  <!-- V18 -->
+  <!-- V18 -->
+  <section id="v18" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷十八</span><h2 class="h2">身份系统与开局出身</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">开局你不是在选职业，而是一个<b>「白板城主」</b>——只有姓名、一块地盘和一组基础属性。身份由 <b>出身牌 + 随身装备 + 所处城池 + 触发事件</b> 四要素在开局叠加合成。同一套开局，叠加不同的城池与天气事件，会长出完全不同的身份。</p>
+    <h3 class="h3 mb-2">身份合成的四要素</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>要素</th><th>示例取值</th><th>作用</th><th>可叠加性</th></tr></thead>
+      <tbody>
+        <tr><td>出身牌</td><td>农民之子 / 游侠 / 官宦子弟 / 商贾之后 / 戍卒</td><td>决定属性倾向与初始技能树</td><td>每人 1 张，不可并存</td></tr>
+        <tr><td>随身装备</td><td>草鞋 / 佩剑 / 算筹 / 家传甲</td><td>属性加成，身份合成的关键拼图</td><td>可多件，关键件唯一</td></tr>
+        <tr><td>所处城池</td><td>大泽乡 / 谯县 / 涿郡 / 江东</td><td>决定地缘身份与专属事件链</td><td>与地图绑定</td></tr>
+        <tr><td>触发事件</td><td>大雨误期 / 饥荒 / 边患 / 举孝廉</td><td>身份觉醒的引信</td><td>时限性，错过不可再得</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">觉醒示例：从白板到「陈胜吴广」</h3>
+    <div class="grid md:grid-cols-3 gap-4 mb-4">
+      <div class="card rounded-2xl p-5"><div class="tag tag-green mb-2">陈胜吴广</div><p class="text-[15px]">农民之子 + 草鞋 + 大泽乡 + 大雨误期 → 技能「揭竿而起」；起义流：流民招募×2，抗暴政+20%</p></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-blue mb-2">淮阴侯</div><p class="text-[15px]">落魄士人 + 佩剑 + 淮阴 + 受胯下之辱 → 技能「背水一战」；绝境战力 +25%</p></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-red mb-2">沛公</div><p class="text-[15px]">亭长 + 赤霄剑 + 沛县 + 斩白蛇 → 技能「约法三章」；民心恢复×2，招降+15%</p></div>
+    </div>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>身份唯一性</b>：每个具名身份本局唯一——同一个「陈胜吴广」全局只有一人，先达成者锁定。</li>
+      <li><b>融解与转生</b>：后期以稀有道具「熔印」融解当前身份、换用新身份；返还 50% 成长，并随机继承 1 项旧身份技能，附加「失序」Debuff 1 个月。</li>
+    </ul>
+  </section>
+
+  <!-- V19 -->
+  <section id="v19" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷十九</span><h2 class="h2">英雄唯一性、婚育与老死回归</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4"><b>英雄唯一性</b>指的是——场上出现的每一个英雄（如曹操）<b>全局只有一个</b>，不会同时存在两个；而<b>一名玩家可以同时拥有多位英雄</b>，拥有数量不受限。谁先招募或击杀即锁定归属；未被获得的处于在野状态。英雄有寿命，会自然老去直至<b>老死</b>；而老死不是永久损耗：英雄「本体」重新回归本局英雄总池，<b>可能被他人、也可能被自己再度抽取、招募</b>；战死的则不回归。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>生命状态</th><th>触发条件</th><th>是否回归总池</th><th>是否留遗物</th><th>技能可否继承</th></tr></thead>
+      <tbody>
+        <tr><td><b>老死（自然死亡）</b></td><td>寿命耗尽</td><td>是，回归本局总池</td><td>是</td><td>可被亲缘继承</td></tr>
+        <tr><td>战死（阵亡）</td><td>战场阵亡</td><td>否</td><td>否</td><td>否</td></tr>
+        <tr><td>退役</td><td>走完生涯后主动退休</td><td>是</td><td>是</td><td>可被亲缘继承</td></tr>
+        <tr><td>叛离</td><td>忠诚归零后投敌</td><td>是（转投他方）</td><td>否</td><td>否</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">结婚生子机制</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>联姻即外交</b>：两家联姻即缔结同盟，一段时间互不侵犯。</li>
+      <li><b>血脉延续</b>：子嗣继承父母部分属性与技能倾向，成年后入池可被招募，名将之后渐成「将门」。</li>
+      <li><b>数量限制</b>：每名英雄子嗣设上限（示例 2 名）且有成长周期，避免英雄数量爆炸。</li>
+    </ul>
+  </section>
+
+  <!-- V20 -->
+  <section id="v20" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷二十</span><h2 class="h2">传承遗物、技能领悟与人物关系</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">英雄老死或退役会留下<b>传承遗物</b>（佩剑、兵书、印信、家传甲），承载其 1 项技能与约 30% 属性。有亲缘关系的英雄装备该遗物、经历若干场战役后，有概率<b>随机领悟父辈的一项主动或被动技能</b>。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>继承关系</th><th>前提</th><th>继承内容</th><th>基础概率</th></tr></thead>
+      <tbody>
+        <tr><td>父子 / 母女</td><td>亲缘 + 遗物 + 3 场战役</td><td>随机 1 项父（母）辈技能（主动或被动）</td><td>30%，每场 +5%</td></tr>
+        <tr><td>师徒</td><td>师承身份 + 遗物</td><td>随机 1 项师门技能</td><td>25%</td></tr>
+        <tr><td>袍泽</td><td>同袍且曾并肩作战</td><td>随机 1 项被动技能</td><td>20%</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">人物流动：引荐 · 投诚 · 反间</h3>
+    <div class="scrollx"><table class="tb">
+      <thead><tr><th>关系动作</th><th>触发条件</th><th>效果</th><th>风险 / 代价</th></tr></thead>
+      <tbody>
+        <tr><td>引荐</td><td>引荐人有声望人脉</td><td>解锁隐藏英雄、忠诚 +</td><td>引荐人失信则连带降忠诚</td></tr>
+        <tr><td>投诚</td><td>目标民心低或大势已去</td><td>英雄 + 本部兵马加入</td><td>忠诚起点低，易二次叛离</td></tr>
+        <tr><td>反间</td><td>己方智力 + 财力 + 情报</td><td>目标降忠诚、被疑、被招降</td><td>失败则暴露，关系恶化</td></tr>
+        <tr><td>联姻</td><td>双方同意</td><td>结盟、子嗣、外交加成</td><td>一方毁约则信誉受损</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- V21 -->
+  <section id="v21" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷二十一</span><h2 class="h2">双地图系统：大真实地图 × 虚拟沙盘小地图</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">同一份战局有两套视图：<b>大真实地图</b>给沉浸与直觉，<b>虚拟沙盘小地图</b>给精度与数据。二者随时一键切换、<b>数据同源</b>——大图上军队移动，沙盘上同步位移，绝不「两张图各说各话」。</p>
+    <div class="scrollx"><table class="tb">
+      <thead><tr><th>视图</th><th>抽象度</th><th>主要用途</th><th>信息可见性</th></tr></thead>
+      <tbody>
+        <tr><td><b>大真实地图</b></td><td>写实比例</td><td>战略谋划、漫游探索、昼夜季节演出</td><td>地貌全显，敌方部队受迷雾</td></tr>
+        <tr><td><b>虚拟沙盘小地图</b></td><td>抽象六边格</td><td>行军推演、经济调度、AI 演算</td><td>己方全信息，敌方为估算值</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- V22 -->
+  <section id="v22" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷二十二</span><h2 class="h2">英雄 3D 异空间对决与战果转 Buff</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">当双方英雄在战场相遇或主将发起决斗，战场会「抽离」出一次 <b>3D 异空间对决</b>——进入独立于大地图的决斗空间。对决结果<b>不直接决定部队胜负</b>，而是转化为增益 / 减益 Buff，施加到双方兵力战斗力上。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>对决结果</th><th>胜方全军 Buff</th><th>败方全军 Debuff</th><th>持续</th></tr></thead>
+      <tbody>
+        <tr><td><b>完胜</b></td><td>战力 +15%、士气 +20</td><td>战力 −10%、士气 −15</td><td>本场会战</td></tr>
+        <tr><td>小胜</td><td>战力 +8%、士气 +10</td><td>战力 −5%</td><td>本场会战</td></tr>
+        <tr><td>险胜 / 平手</td><td>战力 +3%</td><td>战力 −3%</td><td>本场会战</td></tr>
+        <tr><td>主将阵亡</td><td>全军「复仇」战力 +20%</td><td>全军溃散概率大增</td><td>本场会战</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">估算而非确数：信息博弈</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li>真实兵力与数值<b>只能估算、自己看不到</b>，敌方以区间显示（如「约 8000—11000」），己方部队数值完全清楚。</li>
+      <li>估算精度由斥候与情报网决定：斥候越多，区间越窄；对决结果、季节昼夜与地形都会加大误差。</li>
+      <li>由此形成「谁的信息更准，谁更敢下注」的心理博弈——高估敌人错失战机，低估则全军覆没。</li>
+    </ul>
+  </section>
+
+  <!-- V23 -->
+  <section id="v23" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷二十三</span><h2 class="h2">城主属性、联动效应与经济运营全链</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">城主（玩家化身）拥有统率、武力、智力、政治、魅力、志向六项属性，且与几乎全部系统层层联动——加一点政治，可能同时改变了税收、民心与事件分支。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>属性</th><th>影响系统</th><th>联动效果</th></tr></thead>
+      <tbody>
+        <tr><td>政治</td><td>税收、民心、内政</td><td>税率可上调、民心恢复 +、休耕损失 −</td></tr>
+        <tr><td>智力</td><td>计谋、反间、科技</td><td>计谋成功率 +、反间与伏击概率 +</td></tr>
+        <tr><td>魅力</td><td>招降、联姻、引荐</td><td>招降与联姻成功率 +、引荐解锁更多英雄</td></tr>
+        <tr><td>统率</td><td>军团战力、士气</td><td>统率越高，军团战力与士气上限越高</td></tr>
+        <tr><td>武力</td><td>对决、个人战</td><td>提升 3D 异空间对决胜率</td></tr>
+        <tr><td>志向</td><td>事件分支、结局</td><td>决定可选身份路线与胜利倾向</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">经济运营全链</h3>
+    <div class="formula mb-6">
+      产出（农田 / 工坊 / 商税）→ 储存（邸阁 · 硬上限 · 腐烂）→ 运输（载具 · 32 条主干线 · 关津税）→ 消耗（军粮 · 原料 · 俸禄）→ 再投资<br>
+      任一环断裂，整链收益<b>指数级衰减</b>。
+    </div>
+    <h3 class="h3 mb-2">影响游戏的随机事件</h3>
+    <div class="scrollx"><table class="tb">
+      <thead><tr><th>随机事件</th><th>作用环节</th><th>效果</th></tr></thead>
+      <tbody>
+        <tr><td>蝗灾</td><td>产出</td><td>农田产出 −30%，持续 1 月</td></tr>
+        <tr><td>河决</td><td>运输</td><td>运河路线中断 1 月</td></tr>
+        <tr><td>商路劫案</td><td>税收</td><td>该路段税收归零 1 旬</td></tr>
+        <tr><td>疫病流行</td><td>人口与消耗</td><td>人口 −、士气 −，夏季概率翻倍</td></tr>
+        <tr><td>名匠来投</td><td>工坊</td><td>工坊产出 +20%，持续 1 月</td></tr>
+        <tr><td>丰年</td><td>产出</td><td>农田产出 +30%，持续 1 月</td></tr>
+        <tr><td>外族内迁</td><td>人口与兵源</td><td>可招募兵源与异族英雄增加</td></tr>
+        <tr><td>秘藏现世</td><td>全链</td><td>一次性大额资源或稀有道具（含「熔印」）</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- V24 -->
+  <section id="v24" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷二十四</span><h2 class="h2">首轮特典、唯一性与稀缺分级</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">每一局开局「第一轮」会集中放出一批<b>只在此时出现</b>的特殊事件与机制，目的是<b>加速发育</b>——把本该拖满前段的发育期压进开头这段高密度窗口，首轮一过即关闭，错过不补。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>首轮特典</th><th>触发条件</th><th>效果</th><th>唯一性说明</th></tr></thead>
+      <tbody>
+        <tr><td><b>三顾茅庐</b></td><td>汉室立场 + 荆州隆中 + 声望达标</td><td>请诸葛亮出山（策士总略、内政科技 +）</td><td>唯一渠道，错过不补</td></tr>
+        <tr><td>桃园结义</td><td>涿郡出身 + 侠义身份 + 首轮</td><td>结拜兄弟三人组直接入池</td><td>唯一渠道，仅首轮</td></tr>
+        <tr><td>月旦评</td><td>士人身份 + 许都 + 首轮</td><td>声望立升，名士来投概率大增</td><td>一次性</td></tr>
+        <tr><td>黄巾余党</td><td>乱世出身 + 首轮饥荒事件</td><td>可收编流民军与渠帅</td><td>一次性</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">唯一渠道与「不返场」</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px] mb-6">
+      <li><b>唯一渠道</b>：如「请诸葛亮出山」，全局只有三顾茅庐这一条路，错过即终身错过。</li>
+      <li><b>死亡不返场</b>：经唯一渠道获得的英雄一旦阵亡即彻底退场，不进入老死回归总池的循环。</li>
+      <li><b>对照常规线</b>：常规招募英雄遵循「老死回归总池、战死不回归」，二者切勿混淆。</li>
+    </ul>
+    <h3 class="h3 mb-2">稀缺性分级</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>稀缺度</th><th>获取难度</th><th>典型对象</th><th>是否唯一</th><th>可否洗练 / 复制</th></tr></thead>
+      <tbody>
+        <tr><td>常见</td><td>随时可产</td><td>基础粮械、普通兵</td><td>否</td><td>可大量复制</td></tr>
+        <tr><td>少见</td><td>需一定条件</td><td>二阶兵、普通装备</td><td>否</td><td>可洗练</td></tr>
+        <tr><td>稀有</td><td>限时 / 限事件</td><td>名匠兵器、策士</td><td>同批限量</td><td>可洗练（高成本）</td></tr>
+        <tr><td>传说</td><td>限局 / 限成就</td><td>名将、王牌兵、遗物</td><td>多为一局一件</td><td>洗练代价极高</td></tr>
+        <tr><td>唯一</td><td>唯一渠道 / 首轮特典</td><td>诸葛亮式人物、唯一建筑</td><td>全局唯一</td><td>不可复制</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">英雄唯一性的准确表述（重要更正）</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>唯一的是英雄，不是玩家的拥有数</b>：场上每一个英雄全局唯一、不会同时有两个；但<b>一名玩家可以同时拥有多位英雄</b>，拥有数量本身不受限。</li>
+      <li><b>锁定归属</b>：某英雄被谁（招揽或击杀）最先获得即锁定归属；未被获得的处于在野状态。</li>
+      <li><b>死亡与回归</b>：老死 / 退役者本体回归总池等待被抽取（可能被他人、也可能被自己再抽到）；战死的不回归。</li>
+    </ul>
+  </section>
+
+  <!-- V25 -->
+  <section id="v25" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷二十五</span><h2 class="h2">收服、名将来投与好感度</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4"><b>收服</b>是把「别人手里的东西」变成「自己麾下的东西」的核心手段，它不只针对英雄，也针对据点、部队与中立势力。</p>
+    <h3 class="h3 mb-2">收服四路径</h3>
+    <div class="grid md:grid-cols-2 gap-4 mb-6">
+      <div class="card rounded-2xl p-5"><div class="tag tag-red mb-2">武力收服</div><p class="text-[15px]">野战击溃或破城后，败方英雄 / 部队有概率被收服，而非直接战死。</p></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-green mb-2">道义收服</div><p class="text-[15px]">以民心、声望与德政感召，民心极高者劝降成功率显著提升。</p></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-gold mb-2">利诱收服</div><p class="text-[15px]">以金、粮、官职、封地相许，适合忠诚本就不高的目标。</p></div>
+      <div class="card rounded-2xl p-5"><div class="tag tag-blue mb-2">胁迫收服</div><p class="text-[15px]">断粮、围城、断绝退路，成功快但收服后忠诚起点最低。</p></div>
+    </div>
+    <h3 class="h3 mb-2">名将来投的判定条件</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px] mb-6">
+      <li><b>立场</b>：支持汉室或自立为王，直接决定哪些人来投（奉汉者不投篡逆者）。</li>
+      <li><b>位置半径</b>：来投者从「你势力附近一定范围」内搜索当期的在世人物，离得太远不会来。</li>
+      <li><b>喜好与厌恶</b>：部分英雄有明确爱憎，如陈宫与曹操——若你即曹操路线，陈宫永远不会来投。</li>
+      <li><b>身份与人脉</b>：士人、旧识可显著提升来投概率；可能来者不善（奸细），须甄别。</li>
+      <li><b>吕布式两面三刀</b>：部分英雄自带「随时叛离」属性，叛离概率大幅提高。</li>
+    </ul>
+    <h3 class="h3 mb-2">黑箱判定 & 好感度</h3>
+    <div class="scrollx"><table class="tb">
+      <thead><tr><th>关系对象</th><th>先天态度倾向</th><th>转换后的影响</th></tr></thead>
+      <tbody>
+        <tr><td>首都 NPC</td><td>排斥外地</td><td>进城交易与通行门槛更高</td></tr>
+        <tr><td>城市 NPC</td><td>排斥农村出身</td><td>城籍办事更顺，野籍受刁难</td></tr>
+        <tr><td>世家 / 文人</td><td>排斥武将</td><td>文官选拔与荐举受阻</td></tr>
+        <tr><td>同乡 / 旧识</td><td>先天亲和</td><td>招揽、借道、借贷更容易</td></tr>
+      </tbody>
+    </table></div>
+    <p class="mt-4 text-[15px]">所有概率（来投、收服、叛离）都由底层「转盘」决定，<b>玩家只能看到最终结果与自己的合理预测，看不到转动过程</b>——你只能凭对人心与局势的判断下注。</p>
+  </section>
+
+  <!-- V26 -->
+  <section id="v26" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷二十六</span><h2 class="h2">身份体系深化：两类身份与洗练重塑</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">同样是「身份」，获取时机截然不同。按能否在局中随时获得，身份被明确划为两类——这是对卷十八的关键补充。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>身份类别</th><th>获取时机</th><th>代表身份</th><th>获得前提</th></tr></thead>
+      <tbody>
+        <tr><td><b>甲类 · 开局合成型</b></td><td>仅开局窗口内</td><td>陈胜吴广 / 沛公</td><td>四要素同时满足</td></tr>
+        <tr><td><b>乙类 · 随时化身型</b></td><td>整局任意时刻</td><td>某在场外的名将身份</td><td>场上无该英雄即可化身</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">身份与英雄的边界</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px] mb-6">
+      <li><b>身份</b>是「你成为的样子」，<b>英雄</b>是「你麾下的人」；多数时候两者分离。</li>
+      <li>走<b>乙类化身</b>路线时，玩家本人即成为该英雄，身份与英雄合一，继承其属性、技能与恩怨关系。</li>
+      <li><b>城主与英雄的属性数值都可以用道具「洗练」</b>——重置或重新分配属性点，把不合用的成长洗掉，适配不同流派。</li>
+      <li><b>与熔印的区别</b>：熔印是「换身份」（改你是谁），洗练是「改数值」（改你多强）。</li>
+    </ul>
+    <div class="formula mb-2">甲类靠「开局赌天时地利」，早期爆发、后期天花板固定；乙类靠「盯住场上英雄空窗期」，可随时进场收割一位名将的全部遗产。</div>
+  </section>
+
+  <!-- V27 -->
+  <section id="v27" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷二十七</span><h2 class="h2">属性构成、洗练与作战状态</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">武力不是一条孤立的成长条，而是由大量因素共同拉扯、<b>上下浮动、幅度还可能很大</b>。理解这套构成，才谈得上「养」一名将领。</p>
+    <ul class="list-disc pl-6 space-y-1 text-[15px] mb-6">
+      <li><b>基础与成长</b>：年龄（青年 / 壮年 / 暮年）、等级、经济状况。</li>
+      <li><b>神话类加成</b>：附魔、武器、升星、加转等超常规强化。</li>
+      <li><b>软性加成</b>：美人卡加成、阵容搭配、地形适配、英雄自身特性。</li>
+      <li><b>战斗状态</b>：受伤、流血、精力与士气高低直接压低武力。</li>
+    </ul>
+    <h3 class="h3 mb-2">受伤、流血与物资</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>受伤等级</th><th>出血速度</th><th>武力影响</th><th>处理方式</th></tr></thead>
+      <tbody>
+        <tr><td>轻伤</td><td>慢</td><td>−5%，可忽略</td><td>一次包扎即可复原</td></tr>
+        <tr><td>中伤</td><td>中</td><td>−15%，随流血加剧</td><td>药物 + 休整 1 旬</td></tr>
+        <tr><td>重伤</td><td>快</td><td>−30%，无法参战</td><td>名医 + 长休，需护送回城</td></tr>
+        <tr><td>濒危</td><td>极快</td><td>战力归零，濒死</td><td>救治失败即阵亡</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2">军队 / 士兵 / 人民 / 英雄：四种不同对象</h3>
+    <p class="text-[15px]">四者属性、消耗与规则各不相同，唯拿到「<b>军民合一</b>」一类特殊技能卡，才能把人民与士兵绑定、共用一套数值——这是少数能把内政与军事真正打通的特权。</p>
+  </section>
+
+  <!-- V28 -->
+  <section id="v28" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷二十八</span><h2 class="h2">出身籍贯制度：城籍、野籍与城乡两套体系</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">开局除了身份，还要面对「籍贯」这道抉择。你在城里出生，还是在乡野出生，直接决定你的税、你的保护、你的上升通道与你的风险。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>出身</th><th>好处</th><th>坏处</th><th>适合流派</th></tr></thead>
+      <tbody>
+        <tr><td><b>城籍</b></td><td>官府保护、可入仕、有俸禄</td><td>必上税、受检查、行动受限</td><td>稳发育、走仕途</td></tr>
+        <tr><td><b>野籍 / 在野</b></td><td>免赋税、无人管、可全收</td><td>遭摊派、被征剿、难入体制</td><td>自由流、起义流</td></tr>
+        <tr><td>在野过渡态</td><td>灵活转化、可洗底</td><td>两头不靠、风险最高</td><td>匪流、流民流</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>四级层级</b>：州—郡—县—乡；城市走官府系统，乡村是野蛮生长（开荒），二者成长曲线完全不同。</li>
+      <li><b>体系壁垒</b>：想让城乡体系互通，须拿到调令、皇帝允许、特殊授权或触发随机事件。</li>
+      <li><b>扩张路径</b>：可「农村包围城市」「城市对城市」「城市包围乡村」，各有打法。</li>
+      <li><b>出生位置</b>：城池越重要，出生当地限制越多；稳妥打法是先出生于附近小城发育，再回头夺取要地。</li>
+      <li><b>名声与政治</b>：籍贯牵动名声，决定你能否入仕、只能起义、还是只能落草。</li>
+    </ul>
+  </section>
+
+  <!-- V29 -->
+  <section id="v29" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷二十九</span><h2 class="h2">官位、爵位与体制路径</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">官位不是虚衔——它<b>直接决定你能养多少军队</b>。官位越高，可统辖兵力与俸禄越高；走庄园路线（乡村自养）能绕开官位限制藏兵，代价是合法性低、易被征剿。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>来钱渠道</th><th>前提</th><th>特点与代价</th></tr></thead>
+      <tbody>
+        <tr><td>官位俸禄</td><td>拥有官位</td><td>稳定但有限，需守规矩</td></tr>
+        <tr><td>研发津贴</td><td>科技 / 内政成果</td><td>与建设挂钩，越发达越多</td></tr>
+        <tr><td>官府救济金</td><td>城籍 + 赈济事件</td><td>低保性质，仅够基本军费</td></tr>
+        <tr><td>悬赏金（任务）</td><td>接受任务</td><td>一次性高额，风险高</td></tr>
+        <tr><td>黑道 / 山贼</td><td>在野身份</td><td>来钱快，但无法入体制、被通缉</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>洗底与身份道具</b>：通过洗底道具或达到某官位 / 声望 / 名气值，获得部分洗底效果——污点（匪籍、流民籍、通缉）与优点一并清除。</li>
+      <li><b>爵位与称帝</b>：城主之上有诸侯、称帝等更高层级，权限逐级跃升，可推盐铁酒专卖等国有政策。</li>
+      <li><b>驱逐机制</b>：比较身份高低的结果，低身份进高级城可能被门吏、守军直接驱逐。</li>
+      <li><b>朝廷威信时段</b>：在朝廷仍有威信时，驱逐、查验、摊派更强；过了崩坏节点，这些限制随之消失。</li>
+    </ul>
+  </section>
+
+  <!-- V30 -->
+  <section id="v30" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷三十</span><h2 class="h2">中立资源与公立资源系统</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">地图上除各势力私产外，还散布大量<b>中立资源</b>——山贼寨、外族部落、商旅驿站、无主矿脉、盐井、渔场等。它们不属于任何人，可被攻占、购买、结盟，更关键的是：<b>可以升级、经营、产出经济</b>，是「以战养战」之外第二条原始积累的路。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>资源 / Buff 类型</th><th>获取方式</th><th>效果</th></tr></thead>
+      <tbody>
+        <tr><td>金粮 buff 点</td><td>占据刷新点</td><td>持续产出金或粮</td></tr>
+        <tr><td>战力 / 士气 buff</td><td>占据刷新点</td><td>范围内部队战力或士气提升</td></tr>
+        <tr><td>疾行 buff</td><td>占据刷新点</td><td>行军速度提升，便于急行军与游击</td></tr>
+        <tr><td>视野 buff</td><td>占据刷新点</td><td>扩大视野与斥候半径</td></tr>
+        <tr><td>秘宝箱</td><td>寻宝 / 事件</td><td>一次性稀有道具、资源或情报</td></tr>
+        <tr><td>中立兵种</td><td>收服 / 招募</td><td>获得非势力限定的特殊兵源</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>争夺规则</b>：公立资源人人可争，采「最后一下」判定——谁完成对资源点的最后一击，谁获得归属。</li>
+      <li><b>刷新与圈地</b>：每点有独立刷新计时；可先圈占再开发，也可「爆点」快速抽取后弃置。</li>
+      <li><b>Buff 生态</b>：定位类 buff 被扩展为十余种，规则为「一处只刷一个」，地图极大则同类多点重复。</li>
+      <li><b>野怪与 BOSS</b>：BOSS 采「最后一击」判定，经验与奖励归完成最后一击者。</li>
+    </ul>
+  </section>
+
+  <!-- V31 -->
+  <section id="v31" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷三十一</span><h2 class="h2">低保、托举与经济安全网</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">为避免「开局即崩盘」或「滚雪球碾压」，本作设有一条<b>最低保障线</b>：每位玩家在固定间隔内获得一份低保性质的救济金（形如王者的「每分钟金币下限」），额度只够维持最基本的军队与运转。</p>
+    <h3 class="h3 mb-2">托举机制：父母的托底与拖累</h3>
+    <p class="text-[15px] mb-6">随机的出身会带来「托举」或「拖累」，形如人生模拟器：父母性格随机生成，好出身予你资源、人脉与庇护，差出身则成负债与仇家。在朝廷仍强的时间线上，阻力与竞争者更多，托举也更难发挥。</p>
+    <h3 class="h3 mb-2">上供与失衡调节</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>钱多兵少 → 上供</b>：战斗力过低而财富过高者，被课以上供，把溢出财富抽走。</li>
+      <li><b>兵多钱少 → 崩溃</b>：军队规模超出经济承载，则粮尽兵散、逃亡或饿死。</li>
+      <li><b>保底与签到</b>：抽卡设保底，连续未获得时概率递增，可用签到式保底兜住最坏手气。</li>
+    </ul>
+  </section>
+
+  <!-- V32 -->
+  <section id="v32" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷三十二</span><h2 class="h2">经济运营深化与货币体系</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>来源</th><th>前提</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>农田 / 工坊</td><td>拥有地块</td><td>基础产出，受季节与事件修正</td></tr>
+        <tr><td>商税 / 关税</td><td>控制商路或关津</td><td>对过境商队课税，含关税收入</td></tr>
+        <tr><td>中立资源经营</td><td>占领中立资源点</td><td>可升级、经营，长期稳定</td></tr>
+        <tr><td>官位俸禄 / 津贴</td><td>体制内</td><td>稳定但有限</td></tr>
+        <tr><td>悬赏金（任务）</td><td>接受任务</td><td>一次性高额</td></tr>
+        <tr><td>黑道 / 劫掠</td><td>在野身份</td><td>来钱快，代价大</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>内外货币体系</b>：游戏内货币与游戏外（主页 / 商城）货币并不通用，需重新设计构造与流通。</li>
+      <li><b>假币与假货</b>：货物有安全性与危险性之分，交易与征税都可能踩雷，识别需眼力或专门技能卡。</li>
+      <li><b>关税</b>：控制关津即可课税；税率过高逼商队改道，适中则细水长流。</li>
+      <li><b>美食与酒</b>：除饥饿值外提供属性临时与永久加成；酒楼兼具情报功能（酒多亦有副作用，如张飞误事）。</li>
+      <li><b>技能卡干预概率</b>：可提高抽卡成功率、友好度、探索度、行军速度，或免疫特定天灾。</li>
+    </ul>
+  </section>
+
+  <!-- V33 -->
+  <section id="v33" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷三十三</span><h2 class="h2">兵种体系与兵力上限</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">能养多少兵，最后一关不在钱、也不在粮，而在「住」——<b>房子的容纳度、幸福度与冷暖</b>，决定一支军队能不能被真正养活。兵种不是「招到手就永久拥有」，<b>真正的兵力上限由衣食住行的消耗链决定</b>。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>兵种</th><th>主要消耗</th><th>上限约束</th><th>受环境影响</th></tr></thead>
+      <tbody>
+        <tr><td>轻步兵</td><td>粮 + 衣</td><td>容纳度</td><td>冬需棉衣，夏不受限</td></tr>
+        <tr><td>重甲兵</td><td>粮 + 铁 + 衣</td><td>工坊产铁能力</td><td>酷暑战力 −10%</td></tr>
+        <tr><td>骑兵</td><td>粮 + 草料</td><td>马场与草场</td><td>秋 +10%，泥泞受限</td></tr>
+        <tr><td>弓弩兵</td><td>粮 + 箭材</td><td>木料与工坊</td><td>雨雪天效率下降</td></tr>
+        <tr><td>水军</td><td>粮 + 船料 + 桐油</td><td>船坞与水域</td><td>冬季封冻可致停摆</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>容纳度</b>：兵营、民居决定可容纳兵力上限，超员则无处驻扎。</li>
+      <li><b>幸福度</b>：民众与士兵幸福度低于阈值会引发逃亡、哗变。</li>
+      <li><b>冷热度</b>：严寒会冻死士兵（与天气事件、地形强相关），衣物与取暖物资是冬季刚需。</li>
+    </ul>
+  </section>
+
+  <!-- V34 -->
+  <section id="v34" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷三十四</span><h2 class="h2">情报、斥候与骗子酒馆</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">派出的斥候像一个<b>转盘</b>：靠近敌方大动作时有机会打探到常规情报，但斥候自身遭遇风险的概率也同步提高——回报与风险同时上升。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>情报方式</th><th>成本</th><th>可靠度</th></tr></thead>
+      <tbody>
+        <tr><td>斥候近探</td><td>斥候损耗风险</td><td>中，随距离下降</td></tr>
+        <tr><td>骗子酒馆购买</td><td>金 / 资源</td><td>低，真假掺半</td></tr>
+        <tr><td>民心红利</td><td>长期养民</td><td>高，但见效慢</td></tr>
+        <tr><td>内应 / 刑讯</td><td>策反或俘获</td><td>较高，但有暴露风险</td></tr>
+      </tbody>
+    </table></div>
+    <p class="text-[15px]">己方与已探索区域信息可见，敌方部队与真实数值受战争迷雾约束、只能给出估算区间。<b>骗子酒馆</b>可买卖情报、散布假情报——真假混杂，情报本身成为博弈筹码。</p>
+  </section>
+
+  <!-- V35 -->
+  <section id="v35" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷三十五</span><h2 class="h2">战术动作、截粮与同盟博弈</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">有英雄带领的队伍，可以<b>分兵、设伏、执行多目的地的机动</b>——这是「英雄」在军事上的第二重价值；而没有英雄单位的部队，只能有一个目的地。正因如此，截粮道、火烧粮仓这类战术才有实现空间。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>同盟动作</th><th>作用</th><th>代价 / 风险</th></tr></thead>
+      <tbody>
+        <tr><td>缔结同盟</td><td>资源共享、共击强敌、互不侵犯</td><td>需消耗资源，需信任基础</td></tr>
+        <tr><td>解除同盟</td><td>消耗资源即可解约</td><td>对方可能视你为不可靠</td></tr>
+        <tr><td>违背同盟</td><td>突袭盟友，短期获益巨大</td><td>信誉重创，全图外交受挫</td></tr>
+        <tr><td>合力讨伐</td><td>共同攻打野怪 / 中立资源 / 强敌</td><td>战利品分配易生龃龉</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>截粮道</b>：切断补给线，触发断粮溃散。</li>
+      <li><b>火烧粮仓</b>：摧毁敌方存量资源，配合焦土效果更佳。</li>
+      <li><b>包抄 / 包夹 / 犄角之势</b>：多路合围，触发被围 Debuff 与士气崩溃。</li>
+      <li>同盟真假全靠人心、良心与猜测——合作发育更快，背刺可能一击制胜，各有代价与诱惑。</li>
+    </ul>
+  </section>
+
+  <!-- V36 -->
+  <section id="v36" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷三十六</span><h2 class="h2">诸子百家、家庭与随机出身</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">治国不必只有一条路。诸子百家提供多种可选的「治道」，各有增益与反噬——没有绝对最优，只有与流派是否相配。</p>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>流派</th><th>主要增益</th><th>主要代价</th></tr></thead>
+      <tbody>
+        <tr><td>儒家</td><td>信任值上升、民心与外交更顺</td><td>科技 / 科研成功率与成果下降</td></tr>
+        <tr><td>法家</td><td>律令高效、赋税与兵员征调强</td><td>民心易跌，士人好感下降</td></tr>
+        <tr><td>兵家</td><td>军事训练与战力提升</td><td>内政与经济发展放缓</td></tr>
+        <tr><td>道家</td><td>民心稳定、灾害抵抗强</td><td>主动扩张与动员能力弱</td></tr>
+        <tr><td>墨家</td><td>工械与守城技术领先</td><td>耗费巨大，商业收益受限</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>家庭关系演绎</b>：父母的存在既可能托底、也可能拖累；父母性格随机生成。</li>
+      <li><b>随机出身与资源倾向</b>：生在厨师之家与生在将门，能利用的地缘资源完全不同，可顺势经营，也可逆势布局。</li>
+    </ul>
+  </section>
+
+  <!-- V37 -->
+  <section id="v37" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷三十七</span><h2 class="h2">建筑系统与唯一建筑</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>建筑类型</th><th>建设条件</th><th>典型效果</th></tr></thead>
+      <tbody>
+        <tr><td>民生建筑</td><td>常规资源</td><td>容纳度、幸福度、人口上限 +</td></tr>
+        <tr><td>军事建筑</td><td>常规资源 + 地形</td><td>兵力上限、训练效率 +</td></tr>
+        <tr><td>特殊建筑</td><td>特定事件 / 成就</td><td>全图唯一，提供不可替代加成</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>地形限制</b>：船坞须临水、矿场须靠矿脉、关隘须据险要，选址本身成为一门学问。</li>
+      <li><b>唯一建筑</b>：普通建筑人人可建；唯一建筑须当地触发特定事件或玩家取得某项成就，才能升级为专属特殊建筑。</li>
+      <li><b>图纸、农具与灌溉</b>：农田可灌溉、可用不同农具，不同图纸对应不同产出；越难拿的图纸，越能改写经济。</li>
+    </ul>
+  </section>
+
+  <!-- V38 -->
+  <section id="v38" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷三十八</span><h2 class="h2">战斗并发与多线处理</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">在实时沙盘里，同一玩家很可能在同一时间触发多场战斗：手里的 A 英雄与 B 英雄各触发一场、或与 B、C 等多位玩家同时交战。这必须有一套自洽的处理办法。</p>
+    <h3 class="h3 mb-2">主画面 + 窗口分区</h3>
+    <p class="text-[15px] mb-6">把界面分为两层：<b>运营与内政为主画面</b>（战略层持续运转），<b>动作战斗进入独立异空间窗口</b>（进战层）。战斗提示以窗口出现，玩家可择一进入，其余按预设策略处理，不至于要求一个人同时操控多个地点。</p>
+    <h3 class="h3 mb-2">过度自动化战斗</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li>当兵线相遇、超出处理能力时，系统按预设规则自动结算，并给出可读结果（本回合各损失多少兵力、每格换掉多少兵种）。</li>
+      <li>英雄与小兵的战斗可套用即时平 A（血条可见，可按开关显示或隐藏）。</li>
+      <li><b>非回合制的时间协调</b>：进入异空间战斗时可对大地图做局部时间伸缩，战斗结束后恢复；相近时间的战斗同批调度。</li>
+      <li><b>结果分级转化</b>：先判胜负，再算损耗，随之产生伤亡、俘虏、逃散、回家、流民、转 NPC 等去向，还可能有缴获。</li>
+    </ul>
+  </section>
+
+  <!-- V39 -->
+  <section id="v39" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷三十九</span><h2 class="h2">地图三形态与游戏模式谱系</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>地图形态</th><th>主要用途</th><th>呈现方式</th></tr></thead>
+      <tbody>
+        <tr><td>虚拟沙盘</td><td>推演、调度、AI 演算</td><td>数据视图，格子为隐藏机制（玩家看不到格）</td></tr>
+        <tr><td>2D 彩蛋地图</td><td>跑图、彩蛋、文化剧情</td><td>平面探索，含隐藏事件</td></tr>
+        <tr><td>3D 对战地图</td><td>英雄与部队实战</td><td>实景 3D，含异空间对决</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>移动呈现</b>：单位移动不是「跳格」，而是沿实线路径平滑行进。</li>
+      <li><b>模式谱系</b>：白板模式（标准）、迷雾模式、5v5 固定搭配、大逃杀 / 百团大战、无尽模式（无老死），以及英雄对英雄等衍生模式。</li>
+      <li><b>人数与爽感</b>：1v1 拼操作；2—10 人拼发育算计；20 人以上转向爆兵与整体实力，更看重多环闭环与出手时机。</li>
+      <li><b>难度曲线</b>：由易到难、由慢到快，先开放最简单的几张大洲地图与核心机制，逐步叠加复杂度。</li>
+    </ul>
+    <h3 class="h3 mb-2">辅助与扩展系统</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>AI 托管</b>：局势过大时可把部分部队与内政交给 AI；练级、跑图等重复劳动也可 AI 代劳，玩家只抓关键决策。</li>
+      <li><b>剧本 / 战役模式</b>：以历史战役为脚本的单机剧情盘，承载教学、文化叙事与彩蛋，是新手入口。</li>
+      <li><b>自定义建图</b>：提供地图编辑器，可自建地形、势力与胜利条件并分享，形成社区内容生态。</li>
+      <li><b>难度与节奏预设</b>：同一套规则可切换不同爽感预设，单局时长由预设决定，机制恒定不变。</li>
+    </ul>
+  </section>
+
+  <!-- V40 -->
+  <section id="v40" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷四十</span><h2 class="h2">台词彩蛋、文化皮套与演出</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">每个机制、每位英雄都配有独有的台词与画面——这是把「数值博弈」包装成「文化体验」的关键一层。典型如关羽的单刀赴会：「插标卖首之辈」，抚须、青龙偃月刀一刀斩下，给到身后镜头特写。</p>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>3D 大招演出</b>：招牌技能配 3D 大招演出，把抽象的增益减益转译成一幕可看的戏。</li>
+      <li><b>文化皮套与系列扩展</b>：同一套核心机制可套不同文化背景——三国之后可做春秋战国、楚汉争霸乃至其他朝代，玩法不变、皮套翻新。</li>
+      <li><b>单机与联机的展示差异</b>：单机把画面与探索拉满、藏足彩蛋；联机重在博弈与运营，且不必把底牌全亮，留有余地与期待感。</li>
+    </ul>
+  </section>
+
+  <!-- V42 -->
+  <section id="v42" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷四十二</span><h2 class="h2">全系统联动闭环总纲</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">本作没有孤立系统：任何一项核心机制，都必须至少有一条输出线接进另一项机制的输入口，否则视为设计缺陷、直接砍掉。所谓「逻辑闭合」，说的正是这件事——产出要有落点，崩盘要能溯源。</p>
+    <h3 class="h3 mb-2 mt-5">42.1　核心机制 × 附属机制总表</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>核心机制</th><th>附属机制</th><th>主要输出流向</th><th>反馈回路</th></tr></thead>
+      <tbody>
+        <tr><td>资源经济</td><td>赋税阶梯 / 商路关税 / 腐烂与硬上限 / 托举低保</td><td>产出 → 储运 → 军事消耗</td><td>消耗缺口反过来压低税率与民心</td></tr>
+        <tr><td>军事战争</td><td>兵种克制 / 地形天气 / 行军速度 / 路线关隘</td><td>军力 → 攻城 → 占城反哺</td><td>战损与俘虏回流为兵源与人口</td></tr>
+        <tr><td>英雄体系</td><td>主被动技能 / 装备道具 / 阵亡事件 / 传承遗物</td><td>英雄 → 部队加成 → 战果</td><td>战果回流英雄成长与好感度</td></tr>
+        <tr><td>身份系统</td><td>半成品支线 / 觉醒唯一性 / 洗练重塑 / 城野籍贯</td><td>身份 → 权限与天赋 → 发育路线</td><td>路线选择反过来锁死可触发的身份</td></tr>
+        <tr><td>情报谍战</td><td>斥候职业 / 间谍投诚 / 假投诚 / 反间</td><td>情报 → 决策 → 行军与外交</td><td>暴露风险回流信任值与通缉度</td></tr>
+        <tr><td>外交合约</td><td>上贡条约 / 城池让与 / 撕毁低信任值</td><td>合约 → 约束与资源转移</td><td>毁约 → 全图信任值降 → 投诚率降</td></tr>
+        <tr><td>商业建筑</td><td>餐厅对门 / 破坏建筑 / 武器合成 / 战时津贴</td><td>商业竞争 → 掠民心与金钱</td><td>建筑损毁回流重建成本与工期</td></tr>
+        <tr><td>天时地理</td><td>昼夜相 / 四季 / 随机地形 / 气候相带</td><td>环境 → 战力与产出系数</td><td>环境改变行军窗口与撤退判定</td></tr>
+        <tr><td>人物关系</td><td>血缘 / 同窗 / 师徒 / 好友 / 死忠</td><td>关系 → 招募与投诚范围</td><td>选择与性格相悖 → 信任值降 → 离去</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2 mt-5">42.2　三条主链：军事、经济、人心</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>军事链</b>：募兵 → 装备与津贴 → 出征 → 战损与俘虏 → 占城与人口 → 再募兵。断点在后勤，一环缺粮，全链反噬。</li>
+      <li><b>经济链</b>：产出 → 储存 → 运输 → 消耗 → 再投资。断点在运输，投送不到前线，产出再高也是死账。</li>
+      <li><b>人心链</b>：事件选择 → 信任值浮动 → 人才流动（来投 / 叛离 / 投诚）→ 势力强弱 → 事件走向。断点在信任值。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">42.3　入表三问</h3>
+    <p class="text-[15px]">此后任何新机制入表前，必须先回答三问：它的输入来自哪个系统？它的输出流向哪个系统？它崩盘时谁是第一个受害者？三问答不全的机制，一律放回草案，不进正式卷。</p>
+  </section>
+
+  <!-- V43 -->
+  <section id="v43" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷四十三</span><h2 class="h2">隐藏属性体系与城主联动全表</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">第一原则：除玩家本人外，任何人对你的各项属性、资源、钱粮都只能看到估算区间甚至完全看不到。属性一旦公开，博弈就退化成比大小——把「看不见」写成硬规则，是本作与数值透明类产品最根本的分野。</p>
+    <h3 class="h3 mb-2 mt-5">43.1　生存类隐藏属性</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>属性</th><th>触底后果</th><th>恢复手段</th><th>联动系统</th></tr></thead>
+      <tbody>
+        <tr><td>血量</td><td>濒危，可能直接阵亡</td><td>包扎、名医、回城休整</td><td>战斗、刺杀、伤员转化</td></tr>
+        <tr><td>防御</td><td>单次受伤幅度被放大</td><td>装备、护具、城防加成</td><td>战斗、城防、守城战力</td></tr>
+        <tr><td>健康度</td><td>病倒，无法出征与理政</td><td>药材、休养、减少劳役</td><td>内政效率、军事调度</td></tr>
+        <tr><td>饱腹值（饥饿值）</td><td>归零后健康度持续下跌</td><td>军粮与随行物资</td><td>后勤、行军、补给线</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2 mt-5">43.2　社会类隐藏属性</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>统帅值</b>：决定部队士气上限，以及能否执行分兵、设伏等复杂战术动作。</li>
+      <li><b>魅力值</b>：招降、联姻、引荐，以及策反判定中的攻方系数。</li>
+      <li><b>幸运值</b>：随机事件朝向、刺杀命中、稀有掉落，全由它悄悄参与。</li>
+      <li><b>名气 / 声望</b>：决定来投与投诚的搜索半径，也决定你能否顺利入仕。</li>
+      <li><b>官位大小</b>：决定可调动的资源与指令点数，同时是投诚范围的第二权重。</li>
+      <li><b>籍贯</b>：先天决定 NPC 的初始态度区间——首都排斥外地、城市排斥农村、世家文人排斥武将。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">43.3　城主属性 → 效应全表</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>城主属性 / 状态</th><th>城池层面效应</th><th>军事层面效应</th><th>外交与情报效应</th></tr></thead>
+      <tbody>
+        <tr><td>高智力</td><td>治安、建造效率、反刺杀预警提升</td><td>计谋成功率上升</td><td>反间与伏击概率上升</td></tr>
+        <tr><td>高武力</td><td>治安镇压、城防反击加强</td><td>单挑胜率与士气上限提高</td><td>可反杀潜入的刺客</td></tr>
+        <tr><td>高魅力</td><td>民心恢复更快、税收配合更顺</td><td>招降成功率提高</td><td>投诚范围扩大、联姻可行</td></tr>
+        <tr><td>高政治</td><td>赋税收入与土地开发加速</td><td>军粮征调效率提高</td><td>条约谈判筹码更足</td></tr>
+        <tr><td>低健康 / 低饱腹</td><td>治理效率暴跌</td><td>无法出征</td><td>被敌方策反的成功率上升</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2 mt-5">43.4　信任值：唯一会随选择漂移的属性</h3>
+    <p class="text-[15px]">玩家每做出一次与麾下武将性格相悖的决策，对应武将的信任值就下降一分；信任值归零，该武将脱离势力，转为自由 NPC，或主动投靠更契合其性格的玩家。符合其性格的选择则会缓慢回补信任值。信任值完全隐藏，只能通过其言行、请战意愿、献策频率等间接信号揣度。</p>
+  </section>
+
+  <!-- V44 -->
+  <section id="v44" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷四十四</span><h2 class="h2">身份支线唯一性与特殊英雄觉醒</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">身份不是一步到位。玩家可以长期停留在「半成品」状态——出身牌与装备已经齐了，只差最后一项触发条件，此时面前始终摆着几条不同支线，通向完全不同的发育路线。</p>
+    <h3 class="h3 mb-2 mt-5">44.1　觉醒即锁死：专属剧情全服永久消失</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>觉醒唯一</b>：每位历史特殊英雄的觉醒事件全局唯一，一局之内只发生一次。</li>
+      <li><b>永久关闭</b>：觉醒完成后，相关的拜访、拜师、身份继承支线全部关闭，不可再触发。</li>
+      <li><b>不可叠加</b>：其他人无法再用身份合成的方式「变成他」——这条路已经断了。</li>
+    </ul>
+    <p class="text-[15px]">举例来说：假设刘备已被某位玩家觉醒，那么刘备的特殊剧情事件就会永久消失，其他玩家不能再去拜访触发事件，也不能通过身份路径变成刘备。</p>
+    <h3 class="h3 mb-2 mt-5">44.2　特殊英雄城主：不老死、能出战、死亡即出局</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>跳出老死循环</b>：成为特殊英雄的城主不再有自然老死，寿命不再构成限制。</li>
+      <li><b>可正常出战</b>：特殊英雄城主可以亲自带兵出征，与普通武将一样进入 3D 异空间对决。</li>
+      <li><b>死亡等同出局</b>：一旦阵亡，该玩家直接出局——没有复活，也不回归英雄总池。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">44.3　出局之后：势力的去向</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>自动 NPC 化</b>：多数势力按原有运行逻辑继续运作，成为地图上的 NPC 势力，照常种田、征税、出兵。</li>
+      <li><b>投靠他人</b>：与某位玩家存在血缘、同窗、师徒、好友等关系的武将，可携部曲投靠该玩家。</li>
+      <li><b>临时指定继承</b>：阵亡玩家生前可临时指定一名继承人，直接接管全部资产、城池与残部。</li>
+    </ul>
+    <p class="text-[15px]">觉醒是「一步登天，也是一步到底」：得到不老不死与亲征之权，代价是失去一切回归与再来一次的可能。</p>
+  </section>
+
+  <!-- V45 -->
+  <section id="v45" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷四十五</span><h2 class="h2">刺客、刺杀与谍战全链</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">刺客不是一次性动作，而是一条可以全职经营的成长线：修炼、装备、潜行、情报判别自成体系。其目标不是占地，而是让敌方的关键人物消失——杀掉一位统率型名将，往往比攻下一座县城更值钱。</p>
+    <h3 class="h3 mb-2 mt-5">45.1　刺杀判定与后果</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>刺杀对象</th><th>主要影响变量</th><th>成功结果</th><th>失败结果</th></tr></thead>
+      <tbody>
+        <tr><td>敌方将领</td><td>幸运值、护卫数量、斥候预警等级</td><td>目标重伤或直接阵亡</td><td>刺客暴露，遭全服通缉</td></tr>
+        <tr><td>敌方城主</td><td>城主智力与武力、城防预警等级</td><td>目标健康度暴跌，有出局风险</td><td>自身信任值全服暴跌</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>高智力城主</b>：大幅提升城池反刺杀预警等级，把刺客成功率直接压低。</li>
+      <li><b>高武力城主</b>：可以直接反杀潜入的刺客，把暗杀变成送人头。</li>
+      <li><b>高魅力城主</b>：大幅降低敌方刺客的行动意愿，刺杀成功率再打一次折。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">45.2　投诚与自动投诚：范围怎么算</h3>
+    <p class="text-[15px]">自动投诚的搜索范围由两项加权得出：约七成声望 / 名气，加约三成官位大小，以玩家本人的当前坐标为圆心向外辐射。范围内所有与己方现有武将存在血缘、同窗（同学）、师徒、好友等关系的武将，都会自动进入可招募候选池。</p>
+    <h3 class="h3 mb-2 mt-5">45.3　假投诚与碟中谍</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>判定关系</th><th>结果</th><th>对玩家的表现</th><th>后续走向</th></tr></thead>
+      <tbody>
+        <tr><td>魅力 &gt; 信任值</td><td>策反成功</td><td>敌将带部曲来投</td><td>可留作己用，也可派回原势力做暗桩</td></tr>
+        <tr><td>魅力 = 信任值</td><td>反间成立</td><td>双方互有暗桩</td><td>信息互相泄露，博弈进入猜疑期</td></tr>
+        <tr><td>魅力 &lt; 信任值</td><td>策反失败</td><td>对方假意来投</td><td>可能卷走兵力，或持续泄露己方情报</td></tr>
+        <tr><td>死忠被动</td><td>完全免疫</td><td>拒绝一切策反</td><td>无论魅力多高都不叛主</td></tr>
+      </tbody>
+    </table></div>
+    <p class="text-[15px]">关键在于——你收下一个投诚者时，永远看不出对方的真实信任值。死忠型英雄（如关羽之于刘备）自带不可策反的被动，任何魅力值都拉不动；你策反他人时同理，也可能反过来被做成碟中谍。</p>
+    <h3 class="h3 mb-2 mt-5">45.4　在城与在野</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>在城</b>：受官府保护、可走仕途，但要上税、被检查、行动受限。</li>
+      <li><b>在野</b>：免赋税、无人管、一切自取自用，但要防摊派、防征剿，且几乎无法进入体制。</li>
+      <li><b>姿态切换</b>：两者之间可经事件转化；后期的谍战、劫掠与游击，多在「在野」姿态下展开。</li>
+    </ul>
+  </section>
+
+  <!-- V46 -->
+  <section id="v46" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷四十六</span><h2 class="h2">军队来源、投降、阵亡事件与继承</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <h3 class="h3 mb-2 mt-5">46.1　军队的四种来源</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>来源</th><th>获取方式</th><th>忠诚起点</th><th>战力天花板</th><th>逃亡倾向</th></tr></thead>
+      <tbody>
+        <tr><td>招募民兵</td><td>城内募兵</td><td>中</td><td>低</td><td>中，欠饷即散</td></tr>
+        <tr><td>自行培养</td><td>长期练兵</td><td>高</td><td>高</td><td>低，最稳固</td></tr>
+        <tr><td>雇佣兵</td><td>花钱雇佣</td><td>低，按钱论</td><td>中高</td><td>高，欠饷即走</td></tr>
+        <tr><td>投降俘虏</td><td>战场收编</td><td>最低</td><td>中</td><td>最高，易二次反叛</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2 mt-5">46.2　无英雄的部队：只认第一道命令</h3>
+    <p class="text-[15px]">没有英雄单位统领的纯士兵部队，只能接受并执行玩家的第一次指令，之后无法自行变阵、改道或应变，极易被伏击、被截断、被诱导。只有绑定英雄的部队才具备迂回、游击、反伏击等复杂战术能力。</p>
+    <h3 class="h3 mb-2 mt-5">46.3　投降与公立资源</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>势力投降</b>：整座城、整支军团连同公立资源一并易主。</li>
+      <li><b>个人投降</b>：战场被俘的将领与士兵被收编，连同随身装备。</li>
+      <li><b>公立资源</b>：官府仓储、道路、码头。易主后直接改变当地经济与通行权限，因此受降往往比破城更划算。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">46.4　逃跑、死战与驱逐</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>逃跑行为</b>：陷入劣势时部队自动试图脱离战斗，向最近的安全据点撤退。</li>
+      <li><b>封锁逃跑</b>：特定地形（峡谷、渡口、绝壁）与特定技能道具可完全封死退路，使逃跑判定失效。</li>
+      <li><b>死战不退</b>：拥有该被动的英雄，可让麾下部队士气锁死，纵使粮草耗尽也不溃散。</li>
+      <li><b>驱逐机制</b>：也可选择不杀不俘，而是把对方驱逐出境——耗时短、代价低，但会留下一位可能卷土重来的敌人。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">46.5　阵亡专属事件与继承</h3>
+    <p class="text-[15px]">部分英雄的死亡会触发专属事件，直接改写全局局势。诸葛亮的「秋风五丈原」即是一例：其谢世会令全军士气暴跌，敌方视野与行动窗口被放大。这类事件不可阻止、不可跳过，只能提前布防、提前安排继承。继承路径有三：名将出走、玉玺称帝、遗物传承。</p>
+  </section>
+
+  <!-- V47 -->
+  <section id="v47" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷四十七</span><h2 class="h2">合约外交、称帝建国与战场经济</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">玩家之间可自由缔结条约，条款完全自定义：上贡多少、让与哪座城、互不侵犯几年、共同出兵如何分利——全部由双方自行商议，系统只做公证、不做强制。</p>
+    <h3 class="h3 mb-2 mt-5">47.1　合约：条款自定，撕毁廉价</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>合约类型</th><th>常见条款</th><th>对玩家的价值</th><th>撕毁后果</th></tr></thead>
+      <tbody>
+        <tr><td>互不侵犯</td><td>约定年限内不攻击对方城池</td><td>换来发育窗口</td><td>信任值下降，全图投诚率降低</td></tr>
+        <tr><td>上贡条约</td><td>按期向对方缴纳金 / 粮</td><td>弱者买平安，强者收保护费</td><td>停贡即视同毁约</td></tr>
+        <tr><td>城池让与</td><td>割让指定城池或关隘</td><td>换取停战或结盟</td><td>毁约则外交信誉重创</td></tr>
+        <tr><td>共同出兵</td><td>约定合力讨伐目标与战利品分配</td><td>分摊战争成本</td><td>分利不均易引发背刺</td></tr>
+      </tbody>
+    </table></div>
+    <p class="text-[15px]">撕毁合约只需付出很低的一种代价，通常是信任值，几乎没有硬性惩罚。正因撕毁便宜，绝大多数理性玩家不会建立深度合约——合约更像一份态度声明，而不是一份保险。</p>
+    <h3 class="h3 mb-2 mt-5">47.2　称帝与国家</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>触发</b>：集齐传国玉玺残片后，可在洛阳正式称帝、建国号。</li>
+      <li><b>解锁</b>：国家级的官职体系、全国政令发布权、外交主体资格，麾下玩家自动获得国家身份标识。</li>
+      <li><b>余波</b>：称帝者一旦出局，国家不会直接解散，而是按麾下武将的性格与羁绊裂为多个独立势力。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">47.3　商业竞争、破坏建筑与战场经济</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>餐厅开到对面脸上</b>：商业建筑不受「不得建在敌方城下」限制，可用更低的价、更好的供应把对方民心与金钱一点点抽走。</li>
+      <li><b>破坏建筑的取舍</b>：攻城时可选是否彻底摧毁城内建筑——摧毁削弱对方产出，你却要接手废墟并承担重建成本与工期。</li>
+      <li><b>战时津贴</b>：给麾下士兵发放津贴可提升忠诚度、降低战场投降概率；不发则欠饷逃亡。</li>
+      <li><b>买武器 / 合成武器</b>：军械可外购，也可自行合成；合成需原料与图纸，产物上限高于购买品，可随工坊等级与名匠继续升级。</li>
+      <li><b>游击与随机地形</b>：兵少势弱者适合袭扰商路、截断粮道、打了就走；地图还支持随机地形生成，可能凭空改出一条路，也可能断掉一条路。</li>
+    </ul>
+  </section>
+
+  <!-- V49 -->
+  <section id="v49" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷四十九</span><h2 class="h2">暂停机制与时间控制体系</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">暂停不是简单的「把游戏停住」，而是要把三件事变成规则：什么时候能停、谁能决定停、停了之后怎么回来。本卷把单机、联机、条约三类「暂停」拆开界定，避免把探索节奏、多人公平与运营博弈混为一谈。</p>
+    <h3 class="h3 mb-2 mt-5">49.1　单机探索板块：随时暂停与多档存档</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>自由暂停</b>：单机独立探索板块开放完全自由的暂停。玩家可随时冻结世界，停下体验独立剧情、专属彩蛋与支线，不被实时流速推着仓促推进。</li>
+      <li><b>流速自定义</b>：暂停之外另设时间流速开关（0.5× / 1× / 2× / 4×）；「慢速档」是否作为单机专属福利开放，待定。</li>
+      <li><b>存档机制</b>：即时存档 + 手动多档位 + 自动存档三套并存。哪怕在随机事件中途退出，下次进入也能精准回到暂停节点；回档仅在单机探索板块可用。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">49.2　全局暂停：全员同意才生效</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>触发规则</b>：联机局支持「全局暂停」，用于处理现实事务（吃饭、接电话、临时突发）。发起后全桌弹出确认框，所有在线玩家全员通过，才冻结全图所有单位的动作。</li>
+      <li><b>恢复规则</b>：解绑恢复同样需要全员确认。</li>
+      <li><b>可选开关</b>：由于「全员同意」既拖慢节奏、也可能被恶意利用，全局暂停列为可选功能，由房主开局设置是否开放。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">49.3　假暂停：条约停战与「拼运营」</h3>
+    <p class="text-[15px]">这是最特别的一类「暂停」——它不是把游戏停住，而是把战争停住。</p>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>运营态</b>：三方及以上达成互不侵犯条约后，接壤单位相遇不再触发战斗判定，直接进入纯运营的拼发育阶段。</li>
+      <li><b>撕毁成本很低</b>：第一个撕毁条约的玩家只承担很小的代价（信任值小幅下调并全图通报）；此后其他玩家对其动武不再受任何道义惩罚，直接进入无限制战争。</li>
+      <li><b>无人撕毁</b>：若始终无人撕毁，全图长期维持运营态。这段「假暂停」恰恰最考验内政、经济与后勤——拼的是运营，而不是操作。</li>
+      <li><b>联动</b>：条约是假暂停的载体，与卷四十七的合约外交体系共用同一套信任值机制。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">49.4　挂机与各主体流速差异</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>不鼓励挂机</b>：除单机（可回档）外不鼓励挂机。联机百人级影响有限，但百团大战（纯暴兵流、多身份团战、更大规模的 PVPVP）对挂机极为敏感。</li>
+      <li><b>流速各异</b>：三个主体（单机 / 联机电脑 / 手游）的时间流速可以不同，互不强制一致（详见卷五十二）。</li>
+    </ul>
+  </section>
+
+  <!-- V50 -->
+  <section id="v50" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷五十</span><h2 class="h2">特殊保护机制（战斗与运营兜底）</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">随机性越高的游戏，越需要「不让人一瞬间彻底没得玩」的缓冲。保护机制在本作中的定位是体验保底，而不是平衡手段——它只负责给你留出反应的时间，不负责替你把局面翻回来。</p>
+    <h3 class="h3 mb-2 mt-5">50.1　战斗倒地保护（动作 / 类宝可梦回合）</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>适用范围</b>：动作战斗，以及类宝可梦的回合技能战斗，两套战斗形态都设倒地保护。</li>
+      <li><b>保护形式</b>：单位倒地后获得短暂的无敌保护（起身无敌帧），参照火影忍者、拳皇、海贼王、异人之下等竞技模式的倒地保护思路。</li>
+      <li><b>设计目的</b>：给玩家留出调整操作、切换技能、呼叫援军的反应窗口，避免被对手无缝连打、毫无还手之力地直接出局。</li>
+      <li><b>时长基准</b>：以「够反应、不拖沓」为准，建议 2—3 秒，且只保护、不附带反击窗口。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">50.2　极端场景兜底保护（运营向）</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>初始保护</b>：新玩家、新出生点设短时免战，避免一落地就被围死，完全没有发育空间。</li>
+      <li><b>极端劣势保护</b>：当主城濒临被摧毁，或连续遭遇恶性随机事件时，触发短暂的操作喘息期，让玩家仍有基础操作空间去调兵、谈判、求和。</li>
+      <li><b>设计红线</b>：保护必须「有限、有代价窗口」——绝不等于无敌挂机，时长也不会很长。具体触发阈值与时长留待推演定档。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">50.3　与整体随机性的关系</h3>
+    <p class="text-[15px]">本作随机性偏高（随机事件、随机地形、随机出身、随机天气……），高随机性意味着黑天鹅式的崩盘随时可能发生。正因如此，才需要在极端条件下加入避免「毫无游戏体验」的保护机制：它不是完全的保护，时间也不长，只给玩家留下可以考虑的时间，和可以做出基础操作的动作。</p>
+  </section>
+
+  <!-- V51 -->
+  <section id="v51" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷五十一</span><h2 class="h2">投降机制全链（动态迁移 · 诈降 · 信任链）</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">投降不是一枚「认输键」，而是一整套可以博弈、可以造假、可以被反制的动态迁移系统。它把「资源交接」从一个瞬间动作，拉长成一段双方都在算计的进程——这才是它真正的深度所在。</p>
+    <h3 class="h3 mb-2 mt-5">51.1　时间门槛：不能一开局就投</h3>
+    <p class="text-[15px]">投降功能在开局后一段时间内完全锁定（建议前 15 分钟 / 对应局时），杜绝落地秒投、跳过核心发育阶段。</p>
+    <h3 class="h3 mb-2 mt-5">51.2　谁能发起、谁要同意</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>1V1</b>：单方即可发起，直接生效。</li>
+      <li><b>5V5 及多主体局</b>：按队伍 / 势力结算，需要场上同队、同势力的所有存活玩家全票同意。</li>
+      <li><b>特殊身份局</b>：三国杀内奸局这类奇特开局同样需要全票同意。</li>
+      <li><b>复活规则分化</b>：有些是无尽模式（按时间复活、或靠宝石 / 道具复活），有些是生存模式（不可复活）——投降判定随模式与玩法差异化适配。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">51.3　投降 = 动态资源迁移</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>一对一迁移</b>：投降是一对一动作。混战中被投降方自动、无损地接收投降方的全部资源：地盘、经济、英雄、兵力等。</li>
+      <li><b>动态推进</b>：迁移是动态的——A→B 或 B→A，都按投降进度逐步推进，而不是一键切换。</li>
+      <li><b>可提条件</b>：投降方可提条件（例如要求对方城主、某武将或某谋士去到指定位置）；被投降者要选择接受或不接受：接受则流程推进，不接受还硬打，则投降地民心值下降。真假投降的博弈正由此产生。</li>
+      <li><b>资源性质不同</b>：金币、钱粮一类，性质类似「捐赠」，一旦交出不可讨回；兵力、英雄等单位，则看各自信任值——信任值高到一定程度会反叛，低到一定程度会真正归降。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">51.4　英雄去留判定</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>不侍二主</b>：部分英雄的特性是「不侍二主」，会在投降时自行兵解（离场）。</li>
+      <li><b>性格不符出走</b>：当英雄的性格、特性与接收方不符，且超出接收方的魅力值、名气声望（占小头）与官位（影响极小）时，英雄会离开，去向分三种：
+        <ol class="list-decimal pl-6 mt-1 space-y-1">
+          <li><b>占山为王</b>：在附近占山为王，成为 NPC（属非可刷新池）；可被打服、收服。</li>
+          <li><b>归隐</b>：触发特殊剧情归隐，其他人得到情报后可前往解锁。</li>
+          <li><b>投奔他主</b>：直接投奔与其特性最接近的其他玩家。</li>
+        </ol></li>
+      <li><b>公立资源</b>：一部分可刷新、一部分不可刷新。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">51.5　诈降与信任链（核心博弈）</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>可随时取消</b>：在没有专属道具完全锁定真假之前，投降者随时可以取消投降，即「诈降」。</li>
+      <li><b>代价极重</b>：诈降会令信任值、民心等大幅下降；进度按投降进展动态回退。它远比「撕毁条约」严重，不是轻轻一笔。</li>
+      <li><b>全图通报</b>：对局中多个玩家 / 势力都会得知诈降，人与人之间的公共信任度随之下调。</li>
+      <li><b>递增惩罚</b>：用得越多，下次诈降的难度、失败概率与成本都越高；多次诈降之后，即便想真投降也基本不会被接受。</li>
+      <li><b>判断依据综合</b>：是否接受投降，是综合判断——对方势力是否健康（是否已「臂环断裂」、是否「过烈」）、玩家是否有现实突发情况、外界生活需要如何处理等，都是判断输入。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">51.6　投降诏书：硬性真投降</h3>
+    <p class="text-[15px]">专属道具「投降诏书」等一旦签订，即为不可逆转的真投降；但此类道具极难获得，通常只在极难触发的渠道中产出。</p>
+    <h3 class="h3 mb-2 mt-5">51.7　投降 ≠ 下线：非常规白板模式</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>转为将军</b>：投降后玩家不退出对局，而是转为「将军带兵打仗」的身份继续在场。</li>
+      <li><b>背主夺位</b>：之后可经由特定事件、道具或召唤师技能卡「背主」，重新变回统治者 / 城主。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">51.8　建筑物归属与战术衍生</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>归属规则</b>：建筑本身除非是「特殊唯一绑定」的，否则谁拿下某座城，城里不可移动的建筑就归谁。</li>
+      <li><b>去而复返</b>：由此衍生「去而复返」战术——敌对玩家可选择是否破坏建筑。</li>
+      <li><b>空城计</b>：隐藏或破坏建筑、用技能卡与道具隐藏兵力行踪、结合地形埋伏与分兵，即可实现空城计。真正需要博弈的战术与形势，而不是单纯一个技能加一个数值。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">51.9　捐赠：另一种可选行为</h3>
+    <p class="text-[15px]">捐赠常用于扶持敌对势力的竞争对手，玩家与 NPC 皆可作为捐赠方，是一种低成本、绕开正面战争的制衡手段。</p>
+    <h3 class="h3 mb-2 mt-5">51.10　局部投降、收服与「捡漏」</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>局部投降</b>：并非只能全族投降——单座城池板块、单个英雄也可投降（含围困达成收服条件）。</li>
+      <li><b>真假同理</b>：局部投降同样存在真降与诈降，运作机制与「反间计·投诚」同理，可搭配「通关文书」类道具。</li>
+      <li><b>抢夺路线</b>：若走抢夺而非投降，除自身会损毁外，还可能被第三方玩家「捡漏」，先行入驻 / 入主。</li>
+    </ul>
+  </section>
+
+  <!-- V52 -->
+  <section id="v52" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷五十二</span><h2 class="h2">平局机制、成就体系与多主体承载</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">不是所有局都要拼到只剩一个赢家。当剩余玩家数走到某个参照历史的节点，「打平」本身就可以是一种结局——而且是一种需要所有人点头的结局。</p>
+    <h3 class="h3 mb-2 mt-5">52.1　阶梯式平局触发（参照历史节点）</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>触发条件</b>：每当游戏进行到剩余玩家数到达某个参照历史的数量节点（对应藩镇林立、楚河汉界、三国鼎立……），就会出现一次「真正的平局时机」——区别于合约式的短暂停战。</li>
+      <li><b>全员同意</b>：所有玩家都同意，则结束该局；只要有人不同意，平局即无效，等待下一个更小的数量节点再次触发。</li>
+      <li><b>1V1 仍有平局</b>：一直到最后 1V1，仍保留平局机制。</li>
+      <li><b>专属结局画面</b>：平局结束的播片与画面，取当下剩余玩家数对应的典故画面（藩镇林立 / 楚河汉界 / 三国鼎立等），与常规的胜利 / 失败画面完全不同。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">52.2　平局奖励规则</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>只涨经验</b>：平局只让游戏外的系统经验与等级增加，不增排位分。</li>
+      <li><b>计入成就</b>：平局本身也算一种成就，其中包含「三国鼎立」这类典故成就。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">52.3　成就体系：不学王者的「随便」</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>逐项计奖</b>：每一个典故、每一个独立事件都算奖励——空城计、包夹等特殊战术的达成，全图性特殊唯一道具的当局使用，用特殊英雄身份赢得比赛，以及某些平局彩蛋，都算数。</li>
+      <li><b>实体化</b>：成就可做成铭牌、镭射徽章，后续还可延伸到线下实体。</li>
+      <li><b>常规成就的改动版</b>：也可包含「王者式」常规成就的改动版——对局精力、对局击杀数、总局击杀数等。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">52.4　商业化与道具分层</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>氪金道具</b>：有次数限制、类型限制（选了这个就不能选那个）；单局最多携带 5 个，带进对局用掉一个少一个，出局必然消失（做成出生伴生物件 / 金钥匙的形式）。不带就无法回到系统主页购买并带入；带进去等于赌博——因为带不出来，且有些效果并非每把都会触发。其定位是「闭环断裂时补一小截」，只在战力或经济差一点点的环节使用（例如增加 5% 某类定向随机事件），绝不破坏大局。</li>
+      <li><b>局内通用道具</b>：与氪金道具分开的另一套渠道。</li>
+      <li><b>特殊唯一性道具</b>：全图唯一，获取渠道各不相同，是成就与彩蛋体系的一部分。</li>
+      <li><b>神秘商人 / 神秘商店</b>：联机端极低概率触发，需要多个条件与概率叠加联动（例如在某个特定地点）才会出现；单机端则不做随机，而是做成引导玩家挖掘深度的固定彩蛋。</li>
+      <li><b>道具的边界</b>：道具区别于武器、装备、坐骑；没有合成的概念，是「联动效果之后」产生的；分永久型与一次性（有次数限制）两种；传承机制只在每一个当局内体现，不同对局之间不能连环（不做三角洲式的「百万撤离」跨局继承）。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">52.5　多主体承载：单机 / 联机电脑 / 手游</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>主体</th><th>定位</th><th>承载内容</th></tr></thead>
+      <tbody>
+        <tr><td>单机电脑</td><td>最复杂版本</td><td>含跑图、彩蛋、全部玩法与固定彩蛋商店，支持回档</td></tr>
+        <tr><td>联机电脑</td><td>标准对战态</td><td>约一半机制的正常情况，支持百人级 PVPVP 大混战</td></tr>
+        <tr><td>手游（联机）</td><td>最简化版</td><td>弱化操作门槛，保留城主属性、投降 / 平局 / 条约等核心机制</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>命名与开发</b>：三端玩法名称可相近、可以相同；开发方（开发者 / 公司 / 工作室）统一。</li>
+      <li><b>发行</b>：发行商可自研自发，也可外包给别人，或另作考虑。</li>
+      <li><b>模式交集</b>：每个主体都拥有共同模式，也各自拥有独有模式；模式名可以相近、相同或不同。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">52.6　模式叠加与英雄 / 道具增减</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>可叠加</b>：各类特殊玩法与模式可与基础玩法叠加（例如战争迷雾模式）。</li>
+      <li><b>联动增减</b>：部分模式会导致某些英雄、道具出现或消失，并连带影响与之相关的能力、特性。</li>
+      <li><b>示例</b>：开启战争迷雾后，专属的视野 / 侦察类英雄与道具进入对局池，配套的侦查特性同步生效；关闭时则同步移除。</li>
+    </ul>
+  </section>
+
+  <!-- V53 -->
+  <section id="v53" class="sec mb-14">
+    <div class="flex items-baseline gap-3"><span class="volume">卷五十三</span><h2 class="h2">美人卡体系（以柔克刚 · 离间 · 联姻 · 英雄心理）</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <p class="lead mb-4">美人卡不是道具，也不是英雄卡，而是独立于武器 / 装备 / 坐骑之外的第四类「人物卡」。它不提供直接战力，作用面只有一个：影响人心——魅力、声望、信任、情报与英雄去留。它恰好是所有硬机制（投降、策反、条约、谍战）的共同放大器。</p>
+    <h3 class="h3 mb-2 mt-5">53.1　定位与边界</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>与英雄卡的分界</b>：英雄卡可带兵、可出战、可单挑；美人卡可驻城、可随军、可派遣，但不上阵、不组部队。</li>
+      <li><b>与道具的分界</b>：道具由联动效果产生，分永久与一次性；美人卡是人物，有自身的倾向与忠诚，会被策反、会被夺走。</li>
+      <li><b>无合成</b>：与道具的边界保持一致，美人卡不做合成，各获取渠道彼此独立、互不替代。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">53.2　卡种三层分级</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>层级</th><th>唯一性</th><th>代表与效果方向</th></tr></thead>
+      <tbody>
+        <tr><td>唯一传奇美人卡</td><td>全服唯一 · 觉醒锁死</td><td>貂蝉（离间）、甄宓（文脉）、大小乔（联姻 · 声望）、蔡文姬（文教 · 科技）、孙尚香（联姻 · 武备）</td></tr>
+        <tr><td>名门闺秀卡</td><td>限次争夺 · 可易主</td><td>可被俘虏、和亲、赐婚、赠予，归属随战局转移</td></tr>
+        <tr><td>民间美人卡</td><td>可刷新 · 通用渠道</td><td>走事件链、神秘商店与彩蛋获取</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2 mt-5">53.3　获取渠道（六条，互不替代）</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>典故彩蛋</b>：单机固定，连环计、铜雀台一类剧情链。</li>
+      <li><b>俘虏收服</b>：破城后俘获，设忠诚与反抗判定，不必然归顺。</li>
+      <li><b>联姻和亲</b>：作为外交条约的条款之一，需双方同意，可作条约质押物。</li>
+      <li><b>事件链</b>：指定英雄 + 指定城池 + 指定时间三条件联动，对齐全局唯一事件体系。</li>
+      <li><b>神秘商店</b>：多条件叠加联动，联机随机、单机固定彩蛋。</li>
+      <li><b>氪金带入</b>：限次、一次性，仅小幅加成，占用单局 5 件的携带额度。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">53.4　生效方式（三选一，不可并存）</h3>
+    <div class="scrollx mb-6"><table class="tb">
+      <thead><tr><th>方式</th><th>作用面</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>驻城</td><td>民心 · 税收 · 城防</td><td>提升城池民心恢复、税收效率与反刺杀预警等级</td></tr>
+        <tr><td>随军</td><td>魅力 · 士气 · 外交</td><td>提升主将魅力与士气、增加谈判筹码，不直接加战力</td></tr>
+        <tr><td>派遣</td><td>离间 · 游说 · 侦查</td><td>走谍战判定，与斥候、假投诚共用同一套判定逻辑</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3 mb-2 mt-5">53.5　作用效果</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>魅力与声望</b>：抬高招募、策反与投诚成功率；更关键的是改变投降时「英雄去留」的判定——英雄是否留下，看的是接收方魅力与自身特性的匹配度。</li>
+      <li><b>离间</b>：令敌方英雄信任值下滑、内部关系恶化，甚至逼出敌营「不侍二主」英雄的兵解或出走，即「连环计」的核心回路。</li>
+      <li><b>情报</b>：在战争迷雾等叠加模式下补充视野与情报精度，与斥候体系互补而非替代。</li>
+      <li><b>联姻</b>：提高互不侵犯条约的可信度与撕约代价，是「假暂停 · 拼运营」的信任担保。</li>
+      <li><b>民心</b>：提升民心恢复速度，降低民变触发概率。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">53.6　风险与反制（闭环的关键）</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>可被策反</b>：美人自身有倾向值与忠诚度，可被敌方策反、反间，甚至成为对方的碟中谍。</li>
+      <li><b>引动英雄</b>：与「不侍二主」等英雄特性联动——主公魅力或特性不匹配时，英雄可能因美人而离队。</li>
+      <li><b>可被夺走</b>：战败被俘时美人可能易主；若为「抢夺而非投降」，还可能直接损毁或被第三方玩家捡漏。</li>
+      <li><b>声誉代价</b>：以美人行离间一旦被识破，全图通报并下调信任值，级别接近诈降，而非轻轻揭过。</li>
+      <li><b>限次约束</b>：氪金带入的美人卡一次性使用，带出即消失，占用单局 5 件的携带额度。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">53.7　闭环玩法示例</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>连环计闭环</b>：得美人 → 派遣离间 → 敌营核心英雄信任值跌破阈值 → 兵解或出走 → 敌方战力塌缩 → 我方趁虚围攻（与卷五十一英雄去留判定直接咬合）。</li>
+      <li><b>和亲闭环</b>：联姻 → 条约可信度上升 → 进入拼运营的假暂停期 → 单方撕约需承担更重的声誉代价（与卷四十九假暂停、卷四十七外交咬合）。</li>
+      <li><b>反间闭环</b>：敌方派美人离间我方 → 我方以斥候预警察觉 → 反将其转为碟中谍 → 反向全图通报敌方（与卷四十五谍战咬合）。</li>
+      <li><b>投降闭环</b>：美人可作为投降谈判的条件与质押物，同时直接影响英雄去留与接收方魅力判定。</li>
+    </ul>
+    <h3 class="h3 mb-2 mt-5">53.8　三端承载与成就</h3>
+    <ul class="list-disc pl-6 space-y-1 text-[15px]">
+      <li><b>单机</b>：做成固定彩蛋剧情链，引导玩家深度挖掘；<b>联机</b>：随机事件 + 多方争夺；<b>手游</b>：简化为事件卡，弱化操作。</li>
+      <li><b>成就</b>：连环计、美人计、和亲安天下等典故成就，可制铭牌与镭射徽章，后续延伸线下。</li>
+    </ul>
+  </section>
+
+  <!-- V54 -->
+  <section id="v54" class="sec mb-10">
+    <div class="flex items-baseline gap-3"><span class="volume">卷五十四</span><h2 class="h2">速查附录</h2></div>
+    <div class="rule-line mt-2 mb-6 w-24"></div>
+    <h3 class="h3 mb-2">核心公式</h3>
+    <div class="formula mb-6">
+      战力 = 兵力 × 兵种基础值 × 克制系数 × 地形系数 × 士气系数 × 后勤系数 × 昼夜系数 × 季节系数<br>
+      抵达量 = 发出量 × (1−损耗率) × (1−关津税率) × 天气系数（季节/昼夜）<br>
+      掠夺收益 = 目标当月产出 × 1.5；焦土化每次 −20% 产出，最多叠3层<br>
+      守城战力 = 守军 × 城防等级加成 × 援军预期系数 × (1−断水惩罚) × 季节/相位修正<br>
+      经济闭环度 = 产出 ÷ (投送损耗 × 前线消耗)；&lt;1 即入不敷出
+    </div>
+    <h3 class="h3 mb-2">关键参数速查</h3>
+    <div class="scrollx"><table class="tb">
+      <thead><tr><th>项目</th><th>数值</th></tr></thead>
+      <tbody>
+        <tr><td>推进方式</td><td>实时流速；1游戏日≈90秒；可1×/2×/4×变速、可暂停</td></tr>
+        <tr><td>昼夜交替</td><td>日相约40s / 月相约20s，每约1分钟自动交替</td></tr>
+        <tr><td>单局时长/局历</td><td>标准游戏历1年（约180分钟）；速攻半年；混战2年</td></tr>
+        <tr><td>四季更替</td><td>每3月一季；春粮+15%、夏+25%、秋+30%、冬0</td></tr>
+        <tr><td>赋税</td><td>15%（乡→县→郡）</td></tr>
+        <tr><td>劫掠收益/代价</td><td>存量80% / 民心0、匪籍1个月</td></tr>
+        <tr><td>安抚付出/回报</td><td>存量20% / 民心+40，≥80解锁英雄</td></tr>
+        <tr><td>补给线断粮溃散</td><td>连续被切断1个月</td></tr>
+        <tr><td>体力/精力上限</td><td>10/6（体力仅日相恢复）</td></tr>
+        <tr><td>英雄生涯周期</td><td>青年1季+壮年1季+暮年1季=3季（约9月）</td></tr>
+        <tr><td>传承卡</td><td>专属技能1项+基础属性30%</td></tr>
+        <tr><td>英雄唯一性</td><td>场上英雄全部唯一，一名玩家可拥有多位；老死回归总池，战死不回归</td></tr>
+        <tr><td>老死回归总池</td><td>老死英雄回归本局英雄总池，可被他人或自己再次招募（战死不回归）</td></tr>
+        <tr><td>技能继承概率</td><td>亲缘+遗物+3场战役，基础30%，每场+5%</td></tr>
+        <tr><td>身份合成要素</td><td>出身牌+装备+城池+触发事件，四者叠加觉醒（如陈胜吴广）</td></tr>
+        <tr><td>对决转Buff</td><td>完胜：胜方全军战力+15% / 败方−10%</td></tr>
+        <tr><td>兵力可见性</td><td>真实兵力仅作估算（区间值），精度由情报网决定</td></tr>
+        <tr><td>胜利线</td><td>≥6州核心城 / 9玉玺残片 / ≥51%人口 / 对手全逐</td></tr>
+        <tr><td>自动投诚范围</td><td>0.7×声望/名气 + 0.3×官位大小，以玩家坐标为圆心</td></tr>
+        <tr><td>信任值浮动</td><td>随选择与时间双向浮动；与性格相悖的决策每次下调，归零即脱离势力</td></tr>
+        <tr><td>假投诚判定</td><td>魅力&gt;信任值：收服；相等：反间成立；魅力&lt;信任值：策反失败并可被反间</td></tr>
+        <tr><td>刺杀判定</td><td>幸运值+护卫数量+斥候预警等级；城主智力/武力/魅力分别反制</td></tr>
+        <tr><td>觉醒锁死</td><td>特殊英雄觉醒全局唯一；觉醒后拜访/拜师/身份继承支线永久关闭</td></tr>
+        <tr><td>特殊英雄城主</td><td>不老死、可亲征；一旦阵亡即玩家出局，不复活、不回归总池</td></tr>
+        <tr><td>称帝条件</td><td>集齐传国玉玺残片，于洛阳称帝建国</td></tr>
+        <tr><td>投降解锁时间</td><td>开局后一段时间（建议前 15 分钟）锁定投降</td></tr>
+        <tr><td>投降同意规则</td><td>1V1 单方即可；多主体局 / 特殊身份局需同队 · 同势力全员同意</td></tr>
+        <tr><td>诈降代价</td><td>信任值、民心大幅下降 + 全图通报，且惩罚随次数递增</td></tr>
+        <tr><td>投降诏书</td><td>硬性真投降道具，签订即不可逆转，极难获得</td></tr>
+        <tr><td>平局触发节点</td><td>剩余玩家数达历史参照节点（藩镇林立 / 楚河汉界 / 三国鼎立…），全员同意即终局</td></tr>
+        <tr><td>平局奖励</td><td>仅系统经验与等级 + 典故成就，不增排位分</td></tr>
+        <tr><td>氪金道具上限</td><td>单局最多 5 个，一次性、出局即消失，类型与时机受限</td></tr>
+        <tr><td>倒地保护</td><td>战斗倒地获短暂起身保护（建议 2—3 秒）</td></tr>
+        <tr><td>极端兜底保护</td><td>初始免战 + 极端劣势短暂喘息期，非完全无敌</td></tr>
+        <tr><td>多主体承载</td><td>单机（最复杂）/ 联机电脑（标准）/ 手游（最简）</td></tr>
+        <tr><td>美人卡定位</td><td>独立于英雄卡 / 道具之外的人物卡；不加直接战力，只作用于魅力 · 信任 · 情报 · 英雄去留</td></tr>
+        <tr><td>美人卡获取</td><td>典故彩蛋 / 俘虏收服 / 联姻和亲 / 事件链 / 神秘商店 / 氪金带入（六渠道互不替代）</td></tr>
+        <tr><td>美人卡生效</td><td>驻城 / 随军 / 派遣（三选一，不可并存）</td></tr>
+        <tr><td>离间判定</td><td>走谍战判定；被识破则全图通报并下调信任值，级别接近诈降</td></tr>
+      </tbody>
+    </table></div>
+    <footer class="mt-10 pt-5 border-t border-[#e3d8c4] text-[13px] text-[#8a8172]">
+      <p>《三国纷争：争霸天下》整合设计总典 v6.1（实时沙盘重构 · 54 卷全量整合）· 整合自产品说明书 / 完整设计说明书 / 沙盘推演规则书 / 多人沙盘规则书四份文档 · 2026-11-11 · 数值均为可调整基准值，以 JSON 配置落地。</p>
+    </footer>
+  </section>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  function radar(){
+    var el=document.getElementById('radarUnit');
+    if(!el||typeof echarts==='undefined')return;
+    var c=echarts.init(el);
+    c.setOption({
+      color:['#b2372c','#2f4a6d'],
+      tooltip:{},
+      legend:{bottom:0,textStyle:{color:'#5a5145'}},
+      radar:{
+        indicator:[
+          {name:'攻击',max:100},{name:'防御',max:100},{name:'机动',max:100},
+          {name:'射程',max:100},{name:'士气',max:100},{name:'耗粮',max:100}
+        ],
+        radius:'62%',
+        axisName:{color:'#5a5145',fontSize:12},
+        splitLine:{lineStyle:{color:'#e3d8c4'}},
+        splitArea:{areaStyle:{color:['#fdfaf5','#f8f2e6']}}
+      },
+      series:[{type:'radar',data:[
+        {value:[82,78,42,35,80,70],name:'重甲陷阵兵'},
+        {value:[58,52,88,60,74,55],name:'骁骑兵'}
+      ]}]
+    });
+    window.addEventListener('resize',function(){c.resize();});
+  }
+  function bar(){
+    var el=document.getElementById('barRoute');
+    if(!el||typeof echarts==='undefined')return;
+    var c=echarts.init(el);
+    c.setOption({
+      grid:{left:96,right:40,top:20,bottom:30},
+      tooltip:{trigger:'axis'},
+      xAxis:{type:'value',max:100,axisLabel:{color:'#8a8172',formatter:'{c}%'},splitLine:{lineStyle:{color:'#eee5d4'}}},
+      yAxis:{type:'category',data:['山路驮运','栈道辎重','陆路车队','陆水联运','内河漕运','海路帆船'],
+        axisLabel:{color:'#5a5145',fontSize:12},axisLine:{lineStyle:{color:'#d8c9ab'}}},
+      series:[{type:'bar',barWidth:16,
+        itemStyle:{color:'#2f4a6d',borderRadius:[0,6,6,0]},
+        label:{show:true,position:'right',color:'#5a5145',formatter:'{c}%'},
+        data:[45,38,30,18,10,15]
+      }]
+    });
+    window.addEventListener('resize',function(){c.resize();});
+  }
+  radar();bar();
+})();
+</script>
+</body>
+</html>
